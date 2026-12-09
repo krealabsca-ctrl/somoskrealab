@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krealab — Agencia Digital · Creamos, diseñamos, lanzamos</title>
+  <meta name="description" content="Krealab es un laboratorio creativo digital. Identidad de marca, desarrollo web y apps, marketing y visualización 3D. Tu historia construye nuestra historia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Page loader -->
+  <div class="loader" id="loader">
+    <div class="loader-logo">
+      <span class="loader-k">K</span><span class="loader-rest">REA</span><span class="loader-lab">LAB</span>
+    </div>
+    <div class="loader-bar"><span id="loaderBar"></span></div>
+    <div class="loader-pct" id="loaderPct">0%</div>
+  </div>
+
+  <!-- Animated background -->
+  <div class="bg-grid"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Progress bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a href="#inicio" class="brand" data-cursor="hover">
+      <span class="brand-k">K</span><span class="brand-rea">REA</span><span class="brand-lab">LAB</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#inicio" data-cursor="hover">Inicio</a>
+      <a href="#estudio" data-cursor="hover">Estudio</a>
+      <a href="#trabajo" data-cursor="hover">Trabajo</a>
+      <a href="#servicios" data-cursor="hover">Servicios</a>
+      <a href="#contacto" data-cursor="hover">Contacto</a>
+    </nav>
+    <a href="#contacto" class="btn-chat" data-cursor="hover">
+      <span class="dot"></span> Habla con Krealab
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menú"><span></span><span></span></button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-inner">
+      <p class="hero-eyebrow reveal">Laboratorio creativo digital · Est. 2024</p>
+      <h1 class="hero-title">
+        <span class="line"><span>Tu historia</span></span>
+        <span class="line"><span>construye <em>nuestra</em></span></span>
+        <span class="line"><span>historia.</span></span>
+      </h1>
+      <p class="hero-sub reveal">Diseñamos marcas, construimos productos digitales y los lanzamos al mundo. Donde otros ven una idea, nosotros vemos un experimento listo para escalar.</p>
+      <div class="hero-cta reveal">
+        <a href="#trabajo" class="btn-primary" data-cursor="hover">Ver nuestro trabajo <span class="arrow">→</span></a>
+        <a href="#contacto" class="btn-ghost" data-cursor="hover">Empezar un proyecto</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Desliza para explorar</span>
+      <div class="scroll-line"><span></span></div>
+    </div>
+    <div class="hero-orb" id="heroOrb">
+      <div class="orb-ring"></div>
+      <div class="orb-ring r2"></div>
+      <div class="orb-core"></div>
+      <div class="orb-hex">⬡</div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Identidad de Marca</span><span class="sep">⬡</span>
+      <span>Desarrollo Web & Apps</span><span class="sep">⬡</span>
+      <span>Marketing Digital</span><span class="sep">⬡</span>
+      <span>Visualización 3D</span><span class="sep">⬡</span>
+      <span>UI / UX</span><span class="sep">⬡</span>
+      <span>Identidad de Marca</span><span class="sep">⬡</span>
+      <span>Desarrollo Web & Apps</span><span class="sep">⬡</span>
+      <span>Marketing Digital</span><span class="sep">⬡</span>
+      <span>Visualización 3D</span><span class="sep">⬡</span>
+      <span>UI / UX</span><span class="sep">⬡</span>
+    </div>
+  </div>
+
+  <!-- ESTUDIO / ABOUT -->
+  <section class="studio" id="estudio">
+    <div class="section-head">
+      <span class="tag reveal">[ El estudio ]</span>
+      <h2 class="reveal-words">Somos un laboratorio donde las ideas se convierten en marcas vivas.</h2>
+    </div>
+    <div class="studio-grid">
+      <p class="studio-lead reveal">En Krealab combinamos estrategia, diseño y tecnología para crear experiencias digitales que la gente recuerda. No entregamos archivos: entregamos resultados medibles.</p>
+      <div class="studio-stats">
+        <div class="stat reveal"><span class="num" data-count="120">0</span><span class="plus">+</span><p>Proyectos lanzados</p></div>
+        <div class="stat reveal"><span class="num" data-count="45">0</span><span class="plus">+</span><p>Marcas construidas</p></div>
+        <div class="stat reveal"><span class="num" data-count="98">0</span><span class="plus">%</span><p>Clientes que repiten</p></div>
+        <div class="stat reveal"><span class="num" data-count="7">0</span><span class="plus">+</span><p>Años de experiencia</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRABAJO / PORTAFOLIO -->
+  <section class="work" id="trabajo">
+    <div class="section-head work-head">
+      <div>
+        <span class="tag reveal">[ Portafolio ]</span>
+        <h2 class="reveal-words">Trabajo seleccionado</h2>
+      </div>
+      <div class="work-head-right reveal">
+        <p>Cada proyecto es un experimento que salió bien. Filtra y explora lo que hemos construido.</p>
+        <button class="btn-admin" id="adminToggle" data-cursor="hover">+ Administrar portafolio</button>
+      </div>
+    </div>
+
+    <div class="work-filters" id="workFilters">
+      <button class="filter active" data-filter="all" data-cursor="hover">Todos</button>
+      <button class="filter" data-filter="Branding" data-cursor="hover">Branding</button>
+      <button class="filter" data-filter="Web" data-cursor="hover">Web & Apps</button>
+      <button class="filter" data-filter="Marketing" data-cursor="hover">Marketing</button>
+      <button class="filter" data-filter="3D" data-cursor="hover">3D</button>
+    </div>
+
+    <div class="work-grid" id="workGrid"><!-- Inyectado por JS --></div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="services" id="servicios">
+    <div class="section-head">
+      <span class="tag reveal">[ Qué hacemos ]</span>
+      <h2 class="reveal-words">Servicios que ofrecemos al público</h2>
+    </div>
+    <div class="services-list">
+      <article class="service reveal" data-cursor="hover">
+        <span class="service-num">01</span>
+        <div class="service-main">
+          <h3>Identidad de Marca</h3>
+          <p>Logotipos, sistemas tipográficos, paletas de color y guías de voz. Construimos una voz de marca consistente para que cada mensaje se alinee con tus valores, tono y objetivos.</p>
+        </div>
+        <ul class="service-tags"><li>Logo</li><li>Tipografía</li><li>Color</li><li>Brand voice</li></ul>
+        <span class="service-arrow">↗</span>
+      </article>
+      <article class="service reveal" data-cursor="hover">
+        <span class="service-num">02</span>
+        <div class="service-main">
+          <h3>Desarrollo Inteligente</h3>
+          <p>Sitios web y apps a medida, diseño UI/UX, microinteracciones y soluciones CMS. Trabajamos cerca de ti para entender tu visión y convertirla en producto.</p>
+        </div>
+        <ul class="service-tags"><li>Web</li><li>Apps</li><li>UI/UX</li><li>CMS</li></ul>
+        <span class="service-arrow">↗</span>
+      </article>
+      <article class="service reveal" data-cursor="hover">
+        <span class="service-num">03</span>
+        <div class="service-main">
+          <h3>Campañas de Marketing</h3>
+          <p>Marketing digital, SEO, redes sociales, contenido y estrategias de email. Entendemos a tu audiencia, creamos mensajes que conectan y hacemos crecer tu marca de forma sostenible.</p>
+        </div>
+        <ul class="service-tags"><li>SEO</li><li>Social</li><li>Contenido</li><li>Email</li></ul>
+        <span class="service-arrow">↗</span>
+      </article>
+      <article class="service reveal" data-cursor="hover">
+        <span class="service-num">04</span>
+        <div class="service-main">
+          <h3>Visualización 3D</h3>
+          <p>Render fotorrealista para arquitectura, ingeniería, construcción, interiorismo y diseño de producto. Mostramos tu idea antes de que exista.</p>
+        </div>
+        <ul class="service-tags"><li>Arquitectura</li><li>Producto</li><li>Render</li><li>Interior</li></ul>
+        <span class="service-arrow">↗</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="process">
+    <div class="section-head">
+      <span class="tag reveal">[ Cómo trabajamos ]</span>
+      <h2 class="reveal-words">Del experimento al lanzamiento</h2>
+    </div>
+    <div class="process-grid">
+      <div class="step reveal"><span>01</span><h4>Descubrimiento</h4><p>Escuchamos, investigamos tu mercado y definimos objetivos claros.</p></div>
+      <div class="step reveal"><span>02</span><h4>Estrategia</h4><p>Trazamos la ruta: posicionamiento, mensaje y plan de acción.</p></div>
+      <div class="step reveal"><span>03</span><h4>Diseño & Build</h4><p>Creamos, prototipamos e iteramos hasta el detalle perfecto.</p></div>
+      <div class="step reveal"><span>04</span><h4>Lanzamiento</h4><p>Publicamos, medimos y optimizamos para crecer contigo.</p></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contacto">
+    <span class="tag reveal">[ Hablemos ]</span>
+    <h2 class="cta-title">
+      <span class="line"><span>No seas</span></span>
+      <span class="line"><span>tímido<em>.</em></span></span>
+    </h2>
+    <p class="reveal">Cuéntanos tu idea. Te respondemos en menos de 24 horas y agendamos una llamada para conocernos.</p>
+    <div class="cta-actions reveal">
+      <a href="mailto:hola@krealab.digital" class="btn-primary big" data-cursor="hover">Habla con Krealab <span class="arrow">→</span></a>
+      <a href="#" class="btn-ghost big" data-cursor="hover">Agendar una reunión</a>
+    </div>
+    <div class="cta-mail reveal"><span>O escríbenos a</span><a href="mailto:hola@krealab.digital">hola@krealab.digital</a></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <a href="#inicio" class="brand footer-brand" data-cursor="hover"><span class="brand-k">K</span><span class="brand-rea">REA</span><span class="brand-lab">LAB</span></a>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Navega</h5>
+          <a href="#inicio" data-cursor="hover">Inicio</a>
+          <a href="#estudio" data-cursor="hover">Estudio</a>
+          <a href="#trabajo" data-cursor="hover">Trabajo</a>
+          <a href="#servicios" data-cursor="hover">Servicios</a>
+        </div>
+        <div class="footer-col">
+          <h5>Social</h5>
+          <a href="#" data-cursor="hover">LinkedIn</a>
+          <a href="#" data-cursor="hover">Instagram</a>
+          <a href="#" data-cursor="hover">Behance</a>
+          <a href="#" data-cursor="hover">X / Twitter</a>
+        </div>
+        <div class="footer-col">
+          <h5>Contacto</h5>
+          <a href="mailto:hola@krealab.digital" data-cursor="hover">hola@krealab.digital</a>
+          <a href="tel:+10000000000" data-cursor="hover">+1 (000) 000 0000</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Krealab — Laboratorio Creativo Digital</p>
+      <button class="go-up" id="goUp" data-cursor="hover">Volver arriba ↑</button>
+    </div>
+  </footer>
+
+  <!-- ADMIN PANEL (Portafolio) -->
+  <div class="admin-overlay" id="adminOverlay">
+    <div class="admin-panel">
+      <div class="admin-head">
+        <h3>Administrar portafolio</h3>
+        <button class="admin-close" id="adminClose" aria-label="Cerrar">✕</button>
+      </div>
+      <p class="admin-note">Sube tus proyectos aquí. Se guardan en este navegador (localStorage) — no necesitas servidor. Usa <strong>Exportar</strong> para respaldar y compartir tu portafolio.</p>
+
+      <form class="admin-form" id="adminForm">
+        <div class="admin-row">
+          <label>Título del proyecto
+            <input type="text" id="pTitle" placeholder="Ej. Razer Rebrand" required />
+          </label>
+          <label>Cliente
+            <input type="text" id="pClient" placeholder="Ej. Razer Inc." />
+          </label>
+        </div>
+        <div class="admin-row">
+          <label>Categoría
+            <select id="pCategory">
+              <option value="Branding">Branding</option>
+              <option value="Web">Web & Apps</option>
+              <option value="Marketing">Marketing</option>
+              <option value="3D">3D</option>
+            </select>
+          </label>
+          <label>Año
+            <input type="text" id="pYear" placeholder="2025" />
+          </label>
+        </div>
+        <label>Descripción corta
+          <textarea id="pDesc" rows="2" placeholder="Una línea sobre el proyecto..."></textarea>
+        </label>
+        <label class="file-label">Imagen del proyecto
+          <input type="file" id="pImage" accept="image/*" />
+          <span class="file-hint" id="fileHint">Arrastra o selecciona una imagen (se redimensiona automáticamente)</span>
+        </label>
+        <div class="admin-preview" id="adminPreview"></div>
+        <div class="admin-actions">
+          <button type="submit" class="btn-primary">Guardar proyecto</button>
+          <button type="button" class="btn-ghost" id="resetForm">Limpiar</button>
+        </div>
+      </form>
+
+      <div class="admin-list-head">
+        <h4>Proyectos guardados (<span id="countItems">0</span>)</h4>
+        <div class="admin-io">
+          <button class="io-btn" id="exportBtn" data-cursor="hover">⤓ Exportar JSON</button>
+          <label class="io-btn" data-cursor="hover">⤒ Importar JSON
+            <input type="file" id="importInput" accept="application/json" hidden />
+          </label>
+        </div>
+      </div>
+      <div class="admin-list" id="adminList"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
