@@ -50,3 +50,16 @@ Botón **"+ Administrar portafolio"** en la sección Trabajo:
 ## Personalizar
 - **Colores:** variables `:root` en `app/globals.css`.
 - **Textos / contacto / redes:** en `app/page.tsx`.
+
+## Formulario de contacto (modal)
+Los botones "Habla con Krealab" / "Empezar un proyecto" abren un modal que envía a
+`POST /api/contact`, que manda el correo a **ventas@somoskrealab.com** con [Resend](https://resend.com).
+
+Variables de entorno (Vercel → Settings → Environment Variables):
+- `RESEND_API_KEY` — clave de Resend (obligatoria).
+- `CONTACT_FROM` — remitente, p. ej. `Krealab Web <contacto@somoskrealab.com>`.
+  Requiere verificar el dominio `somoskrealab.com` en Resend; sin eso solo funciona
+  el remitente de pruebas `onboarding@resend.dev`, que únicamente entrega al dueño de la cuenta.
+- `CONTACT_TO` — opcional, por defecto `ventas@somoskrealab.com`.
+
+Para probar en local crea `.env.local` con esas variables.

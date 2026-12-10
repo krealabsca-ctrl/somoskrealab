@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Portfolio from "@/components/Portfolio";
 import RevealWords from "@/components/RevealWords";
+import ContactModal from "@/components/ContactModal";
+import HeroVisual from "@/components/HeroVisual";
 import { useLang } from "@/components/LanguageProvider";
 import { LANGS } from "@/lib/i18n";
 
 export default function Home() {
   const { lang, setLang, t } = useLang();
+  const [contactOpen, setContactOpen] = useState(false);
 
   useEffect(() => {
     const cleanups: Array<() => void> = [];
@@ -134,18 +137,15 @@ export default function Home() {
           if (!e.isIntersecting) return;
           const el = e.target as HTMLElement;
           const target = Number(el.dataset.count);
-          let n = 0;
-          const step = target / 50;
-          const run = () => {
-            n += step;
-            if (n >= target) {
-              el.textContent = String(target);
-              return;
-            }
-            el.textContent = String(Math.floor(n));
-            requestAnimationFrame(run);
+          const start = performance.now();
+          const dur = 1800;
+          const run = (now: number) => {
+            const p = Math.min((now - start) / dur, 1);
+            const v = 1 + (target - 1) * (1 - Math.pow(1 - p, 3));
+            el.textContent = String(Math.round(v));
+            if (p < 1) requestAnimationFrame(run);
           };
-          run();
+          requestAnimationFrame(run);
           countIO.unobserve(el);
         });
       },
@@ -159,7 +159,7 @@ export default function Home() {
     const onOrb = (e: MouseEvent) => {
       const x = (e.clientX / window.innerWidth - 0.5) * 30;
       const y = (e.clientY / window.innerHeight - 0.5) * 30;
-      if (orb) orb.style.transform = `translateY(-50%) translate(${x}px,${y}px)`;
+      if (orb) orb.style.transform = `translate(${x}px,${y}px)`;
     };
     if (orb) window.addEventListener("mousemove", onOrb);
     cleanups.push(() => window.removeEventListener("mousemove", onOrb));
@@ -182,11 +182,7 @@ export default function Home() {
 
       {/* Page loader */}
       <div className="loader" id="loader">
-        <div className="loader-logo">
-          <span className="loader-k">K</span>
-          <span className="loader-rest">REA</span>
-          <span className="loader-lab">LAB</span>
-        </div>
+        <img className="loader-logo-img" src="/logo.png" alt="Krealab" />
         <div className="loader-bar">
           <span id="loaderBar" />
         </div>
@@ -207,9 +203,7 @@ export default function Home() {
       {/* NAV */}
       <header className="nav" id="nav">
         <a href="#inicio" className="brand" data-cursor="hover">
-          <span className="brand-k">K</span>
-          <span className="brand-rea">REA</span>
-          <span className="brand-lab">LAB</span>
+          <img className="brand-logo" src="/logo.png" alt="Krealab" />
         </a>
         <nav className="nav-links">
           <a href="#inicio" data-cursor="hover">{t.nav.inicio}</a>
@@ -232,9 +226,9 @@ export default function Home() {
               </button>
             ))}
           </div>
-          <a href="#contacto" className="btn-chat" data-cursor="hover">
+          <button type="button" className="btn-chat" data-cursor="hover" onClick={() => setContactOpen(true)}>
             <span className="dot" /> {t.nav.chat}
-          </a>
+          </button>
         </div>
         <button className="nav-toggle" id="navToggle" aria-label="Menú">
           <span />
@@ -256,9 +250,9 @@ export default function Home() {
             <a href="#trabajo" className="btn-primary" data-cursor="hover">
               {t.hero.ctaWork} <span className="arrow">→</span>
             </a>
-            <a href="#contacto" className="btn-ghost" data-cursor="hover">
+            <button type="button" className="btn-ghost" data-cursor="hover" onClick={() => setContactOpen(true)}>
               {t.hero.ctaStart}
-            </a>
+            </button>
           </div>
         </div>
         <div className="hero-scroll">
@@ -266,10 +260,7 @@ export default function Home() {
           <div className="scroll-line"><span /></div>
         </div>
         <div className="hero-orb" id="heroOrb">
-          <div className="orb-ring" />
-          <div className="orb-ring r2" />
-          <div className="orb-core" />
-          <div className="orb-hex">⬡</div>
+          <HeroVisual />
         </div>
       </section>
 
@@ -294,10 +285,10 @@ export default function Home() {
         <div className="studio-grid">
           <p className="studio-lead reveal">{t.studio.lead}</p>
           <div className="studio-stats">
-            <div className="stat reveal"><span className="num" data-count="120">0</span><span className="plus">+</span><p>{t.studio.stats[0]}</p></div>
-            <div className="stat reveal"><span className="num" data-count="45">0</span><span className="plus">+</span><p>{t.studio.stats[1]}</p></div>
-            <div className="stat reveal"><span className="num" data-count="98">0</span><span className="plus">%</span><p>{t.studio.stats[2]}</p></div>
-            <div className="stat reveal"><span className="num" data-count="7">0</span><span className="plus">+</span><p>{t.studio.stats[3]}</p></div>
+            <div className="stat reveal"><span className="num" data-count="120">1</span><span className="plus">+</span><p>{t.studio.stats[0]}</p></div>
+            <div className="stat reveal"><span className="num" data-count="45">1</span><span className="plus">+</span><p>{t.studio.stats[1]}</p></div>
+            <div className="stat reveal"><span className="num" data-count="98">1</span><span className="plus">%</span><p>{t.studio.stats[2]}</p></div>
+            <div className="stat reveal"><span className="num" data-count="7">1</span><span className="plus">+</span><p>{t.studio.stats[3]}</p></div>
           </div>
         </div>
       </section>
@@ -349,23 +340,18 @@ export default function Home() {
 
       {/* CTA */}
       <section className="cta" id="contacto">
-        <span className="tag reveal">{t.cta.tag}</span>
-        <h2 className="cta-title">
-          <span className="line"><span>{t.cta.t1}</span></span>
-          <span className="line"><span>{t.cta.t2}<em>.</em></span></span>
-        </h2>
-        <p className="reveal">{t.cta.p}</p>
-        <div className="cta-actions reveal">
-          <a href="mailto:krealabsca@gmail.com" className="btn-primary big" data-cursor="hover">
-            {t.cta.chat} <span className="arrow">→</span>
-          </a>
-          <a href="#" className="btn-ghost big" data-cursor="hover">
-            {t.cta.meet}
-          </a>
-        </div>
-        <div className="cta-mail reveal">
-          <span>{t.cta.mailLabel}</span>
-          <a href="mailto:krealabsca@gmail.com">krealabsca@gmail.com</a>
+        <div className="cta-card">
+          <div className="cta-text">
+            <span className="tag reveal">{t.cta.tag}</span>
+            <h2 className="cta-title">
+              <span className="line"><span>{t.cta.t1}</span></span>
+              <span className="line"><span>{t.cta.t2}</span></span>
+            </h2>
+            <p className="reveal">{t.cta.p}</p>
+          </div>
+          <button type="button" className="btn-primary btn-on-brand big reveal" data-cursor="hover" onClick={() => setContactOpen(true)}>
+            {t.hero.ctaStart} <span className="arrow">→</span>
+          </button>
         </div>
       </section>
 
@@ -373,9 +359,7 @@ export default function Home() {
       <footer className="footer">
         <div className="footer-top">
           <a href="#inicio" className="brand footer-brand" data-cursor="hover">
-            <span className="brand-k">K</span>
-            <span className="brand-rea">REA</span>
-            <span className="brand-lab">LAB</span>
+            <img className="brand-logo" src="/logo.png" alt="Krealab" />
           </a>
           <div className="footer-cols">
             <div className="footer-col">
@@ -394,7 +378,7 @@ export default function Home() {
             </div>
             <div className="footer-col">
               <h5>{t.footer.contacto}</h5>
-              <a href="mailto:krealabsca@gmail.com" data-cursor="hover">krealabsca@gmail.com</a>
+              <a href="mailto:ventas@somoskrealab.com" data-cursor="hover">ventas@somoskrealab.com</a>
               <a href="tel:+584121698252" data-cursor="hover">+58 412-1698252</a>
             </div>
           </div>
@@ -406,6 +390,7 @@ export default function Home() {
           </button>
         </div>
       </footer>
+      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </>
   );
 }
