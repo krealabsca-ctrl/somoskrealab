@@ -133,7 +133,7 @@ section{ position:relative; z-index:2; }
 /* Hero visual (innovación) */
 .hv-svg{width:100%;height:auto;display:block;overflow:visible}
 .hv-spin,.hv-spin-rev,.hv-spin-fast,.hv-float,.hv-chip,.hv-pulse{transform-box:fill-box;transform-origin:center}
-.hv-spin{animation:hvspin 60s linear infinite}
+
 .hv-spin-rev{animation:hvspin 40s linear infinite reverse}
 .hv-spin-fast{transform-box:view-box;transform-origin:250px 250px;animation:hvspin 22s linear infinite}
 .hv-float{animation:hvfloat 6s ease-in-out infinite}

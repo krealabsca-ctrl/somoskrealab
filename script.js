@@ -85,18 +85,18 @@
   }, { threshold: 0.18 });
   document.querySelectorAll('.reveal, .reveal-words, .cta-title, .work-card').forEach(el => io.observe(el));
 
-  /* ---------- 7. Count-up stats ---------- */
+  /* ---------- 7. Count-up stats (de 1 al valor) ---------- */
   const countIO = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (!e.isIntersecting) return;
       const el = e.target, target = +el.dataset.count;
-      let n = 0; const step = target / 50;
-      const run = () => {
-        n += step;
-        if (n >= target) { el.textContent = target; return; }
-        el.textContent = Math.floor(n); requestAnimationFrame(run);
+      const t0 = performance.now(), dur = 1800;
+      const run = (now) => {
+        const k = Math.min((now - t0) / dur, 1);
+        el.textContent = Math.round(1 + (target - 1) * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(run);
       };
-      run(); countIO.unobserve(el);
+      requestAnimationFrame(run); countIO.unobserve(el);
     });
   }, { threshold: 0.6 });
   document.querySelectorAll('.num[data-count]').forEach(el => countIO.observe(el));
@@ -106,7 +106,41 @@
   if (orb) window.addEventListener('mousemove', e => {
     const x = (e.clientX / window.innerWidth - 0.5) * 30;
     const y = (e.clientY / window.innerHeight - 0.5) * 30;
-    orb.style.transform = `translateY(-50%) translate(${x}px,${y}px)`;
+    orb.style.transform = `translate(${x}px,${y}px)`;
+  });
+
+  /* ---------- 8b. Modal de contacto ---------- */
+  const cOverlay = document.getElementById('contactOverlay');
+  const cForm = document.getElementById('contactForm');
+  const cWrap = document.getElementById('contactFormWrap');
+  const cOk = document.getElementById('contactOk');
+  const cErr = document.getElementById('contactErr');
+  const cBtn = document.getElementById('contactSubmit');
+  const openContact = () => {
+    cWrap.hidden = false; cOk.hidden = true; cErr.hidden = true;
+    cOverlay.classList.add('open'); document.body.style.overflow = 'hidden';
+    setTimeout(() => document.getElementById('cNombre').focus(), 50);
+  };
+  const closeContact = () => { cOverlay.classList.remove('open'); document.body.style.overflow = ''; };
+  document.querySelectorAll('[data-open-contact]').forEach(b => b.addEventListener('click', openContact));
+  document.getElementById('contactClose').addEventListener('click', closeContact);
+  document.getElementById('contactDone').addEventListener('click', closeContact);
+  cOverlay.addEventListener('click', e => { if (e.target === cOverlay) closeContact(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeContact(); });
+  cForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    cErr.hidden = true; cBtn.disabled = true;
+    const label = cBtn.innerHTML; cBtn.textContent = 'Enviando…';
+    try {
+      const res = await fetch('contact.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(cForm).entries())),
+      });
+      if (!res.ok) throw new Error(res.status);
+      cForm.reset(); cWrap.hidden = true; cOk.hidden = false;
+    } catch { cErr.hidden = false; }
+    cBtn.disabled = false; cBtn.innerHTML = label;
   });
 
   /* ---------- 9. Go up ---------- */

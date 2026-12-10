@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -17,9 +18,7 @@
 
   <!-- Page loader -->
   <div class="loader" id="loader">
-    <div class="loader-logo">
-      <span class="loader-k">K</span><span class="loader-rest">REA</span><span class="loader-lab">LAB</span>
-    </div>
+    <img class="loader-logo-img" src="logo.png" alt="Krealab" />
     <div class="loader-bar"><span id="loaderBar"></span></div>
     <div class="loader-pct" id="loaderPct">0%</div>
   </div>
@@ -36,7 +35,7 @@
   <!-- NAV -->
   <header class="nav" id="nav">
     <a href="#inicio" class="brand" data-cursor="hover">
-      <span class="brand-k">K</span><span class="brand-rea">REA</span><span class="brand-lab">LAB</span>
+      <img class="brand-logo" src="logo.png" alt="Krealab" />
     </a>
     <nav class="nav-links">
       <a href="#inicio" data-cursor="hover">Inicio</a>
@@ -45,9 +44,9 @@
       <a href="#servicios" data-cursor="hover">Servicios</a>
       <a href="#contacto" data-cursor="hover">Contacto</a>
     </nav>
-    <a href="#contacto" class="btn-chat" data-cursor="hover">
+    <button type="button" class="btn-chat" data-open-contact data-cursor="hover">
       <span class="dot"></span> Habla con Krealab
-    </a>
+    </button>
     <button class="nav-toggle" id="navToggle" aria-label="Menú"><span></span><span></span></button>
   </header>
 
@@ -63,7 +62,7 @@
       <p class="hero-sub reveal">Diseñamos marcas, construimos productos digitales y los lanzamos al mundo. Donde otros ven una idea, nosotros vemos un experimento listo para escalar.</p>
       <div class="hero-cta reveal">
         <a href="#trabajo" class="btn-primary" data-cursor="hover">Ver nuestro trabajo <span class="arrow">→</span></a>
-        <a href="#contacto" class="btn-ghost" data-cursor="hover">Empezar un proyecto</a>
+        <button type="button" class="btn-ghost" data-open-contact data-cursor="hover">Empezar un proyecto</button>
       </div>
     </div>
     <div class="hero-scroll">
@@ -71,10 +70,36 @@
       <div class="scroll-line"><span></span></div>
     </div>
     <div class="hero-orb" id="heroOrb">
-      <div class="orb-ring"></div>
-      <div class="orb-ring r2"></div>
-      <div class="orb-core"></div>
-      <div class="orb-hex">⬡</div>
+<svg class="hv-svg" viewBox="0 0 500 500" aria-hidden="true" focusable="false">
+<defs>
+<radialGradient id="hvGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#36D0F6" stop-opacity=".55"/><stop offset="55%" stop-color="#1D8BD1" stop-opacity=".16"/><stop offset="100%" stop-color="#040A14" stop-opacity="0"/></radialGradient>
+<linearGradient id="hvTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9BEBFF"/><stop offset="100%" stop-color="#36D0F6"/></linearGradient>
+<linearGradient id="hvLeft" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1D8BD1"/><stop offset="100%" stop-color="#0B3A66"/></linearGradient>
+<linearGradient id="hvRight" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#36D0F6"/><stop offset="100%" stop-color="#0E5FA0"/></linearGradient>
+<filter id="hvBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<circle cx="250" cy="250" r="240" fill="url(#hvGlow)"/>
+<g class="hv-spin"><polygon points="250,35 436,142.5 436,357.5 250,465 64,357.5 64,142.5" fill="none" stroke="#36D0F6" stroke-opacity=".35" stroke-width="1.5"/></g>
+<g class="hv-spin-rev"><polygon points="250,95 384,172.5 384,327.5 250,405 116,327.5 116,172.5" fill="none" stroke="#1D8BD1" stroke-opacity=".7" stroke-width="1.2" stroke-dasharray="5 7"/></g>
+<g stroke="#36D0F6" stroke-opacity=".4" stroke-width="1">
+<line x1="250" y1="35" x2="250" y2="170"/><line x1="436" y1="142.5" x2="319" y2="210"/><line x1="436" y1="357.5" x2="319" y2="290"/><line x1="250" y1="465" x2="250" y2="330"/><line x1="64" y1="357.5" x2="181" y2="290"/><line x1="64" y1="142.5" x2="181" y2="210"/>
+</g>
+<g fill="#7BE3FB" class="hv-pulse"><circle cx="250" cy="35" r="5"/><circle cx="436" cy="142.5" r="5"/><circle cx="436" cy="357.5" r="5"/><circle cx="250" cy="465" r="5"/><circle cx="64" cy="357.5" r="5"/><circle cx="64" cy="142.5" r="5"/></g>
+<g class="hv-spin-fast"><circle cx="250" cy="250" r="185" fill="none" stroke="#36D0F6" stroke-opacity=".2" stroke-dasharray="2 8"/><circle cx="435" cy="250" r="7" fill="#36D0F6"/><circle cx="65" cy="250" r="4" fill="#9BEBFF"/></g>
+<g class="hv-float">
+<polygon points="250,170 319,210 319,290 250,330 181,290 181,210" fill="#36D0F6" opacity=".55" filter="url(#hvBlur)"/>
+<polygon points="250,170 319,210 250,250 181,210" fill="url(#hvTop)"/>
+<polygon points="181,210 250,250 250,330 181,290" fill="url(#hvLeft)"/>
+<polygon points="250,250 319,210 319,290 250,330" fill="url(#hvRight)"/>
+<polygon points="250,170 319,210 319,290 250,330 181,290 181,210" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>
+<polygon points="250,118 265,127 265,145 250,154 235,145 235,127" fill="#9BEBFF" stroke="#fff" stroke-opacity=".8"/>
+</g>
+<g class="hv-chip d1"><rect x="40" y="70" width="86" height="32" rx="16" fill="#071426" fill-opacity=".85" stroke="#36D0F6" stroke-opacity=".55"/><text x="83" y="90" text-anchor="middle" font-size="12" letter-spacing="1.5" fill="#EAF3FB" font-family="JetBrains Mono, monospace">BRAND</text></g>
+<g class="hv-chip d2"><rect x="362" y="48" width="70" height="32" rx="16" fill="#071426" fill-opacity=".85" stroke="#36D0F6" stroke-opacity=".55"/><text x="397" y="68" text-anchor="middle" font-size="12" letter-spacing="1.5" fill="#EAF3FB" font-family="JetBrains Mono, monospace">WEB</text></g>
+<g class="hv-chip d3"><rect x="380" y="410" width="60" height="32" rx="16" fill="#071426" fill-opacity=".85" stroke="#36D0F6" stroke-opacity=".55"/><text x="410" y="430" text-anchor="middle" font-size="12" letter-spacing="1.5" fill="#EAF3FB" font-family="JetBrains Mono, monospace">3D</text></g>
+<g class="hv-chip d4"><rect x="30" y="392" width="72" height="32" rx="16" fill="#071426" fill-opacity=".85" stroke="#36D0F6" stroke-opacity=".55"/><text x="66" y="412" text-anchor="middle" font-size="12" letter-spacing="1.5" fill="#EAF3FB" font-family="JetBrains Mono, monospace">APPS</text></g>
+</svg>
+
     </div>
   </section>
 
@@ -103,10 +128,10 @@
     <div class="studio-grid">
       <p class="studio-lead reveal">En Krealab combinamos estrategia, diseño y tecnología para crear experiencias digitales que la gente recuerda. No entregamos archivos: entregamos resultados medibles.</p>
       <div class="studio-stats">
-        <div class="stat reveal"><span class="num" data-count="120">0</span><span class="plus">+</span><p>Proyectos lanzados</p></div>
-        <div class="stat reveal"><span class="num" data-count="45">0</span><span class="plus">+</span><p>Marcas construidas</p></div>
-        <div class="stat reveal"><span class="num" data-count="98">0</span><span class="plus">%</span><p>Clientes que repiten</p></div>
-        <div class="stat reveal"><span class="num" data-count="7">0</span><span class="plus">+</span><p>Años de experiencia</p></div>
+        <div class="stat reveal"><span class="num" data-count="120">1</span><span class="plus">+</span><p>Proyectos lanzados</p></div>
+        <div class="stat reveal"><span class="num" data-count="45">1</span><span class="plus">+</span><p>Marcas construidas</p></div>
+        <div class="stat reveal"><span class="num" data-count="98">1</span><span class="plus">%</span><p>Clientes que repiten</p></div>
+        <div class="stat reveal"><span class="num" data-count="7">1</span><span class="plus">+</span><p>Años de experiencia</p></div>
       </div>
     </div>
   </section>
@@ -197,23 +222,23 @@
 
   <!-- CTA -->
   <section class="cta" id="contacto">
-    <span class="tag reveal">[ Hablemos ]</span>
-    <h2 class="cta-title">
-      <span class="line"><span>No seas</span></span>
-      <span class="line"><span>tímido<em>.</em></span></span>
-    </h2>
-    <p class="reveal">Cuéntanos tu idea. Te respondemos en menos de 24 horas y agendamos una llamada para conocernos.</p>
-    <div class="cta-actions reveal">
-      <a href="mailto:hola@krealab.digital" class="btn-primary big" data-cursor="hover">Habla con Krealab <span class="arrow">→</span></a>
-      <a href="#" class="btn-ghost big" data-cursor="hover">Agendar una reunión</a>
+    <div class="cta-card">
+      <div class="cta-text">
+        <span class="tag reveal">[ Hablemos ]</span>
+        <h2 class="cta-title">
+          <span class="line"><span>¿Listo para construir</span></span>
+          <span class="line"><span>tu historia?</span></span>
+        </h2>
+        <p class="reveal">Cuéntanos tu idea. En menos de 48 horas te respondemos con una ruta clara.</p>
+      </div>
+      <button type="button" class="btn-primary btn-on-brand big reveal" data-open-contact data-cursor="hover">Empezar un proyecto <span class="arrow">→</span></button>
     </div>
-    <div class="cta-mail reveal"><span>O escríbenos a</span><a href="mailto:hola@krealab.digital">hola@krealab.digital</a></div>
   </section>
 
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-top">
-      <a href="#inicio" class="brand footer-brand" data-cursor="hover"><span class="brand-k">K</span><span class="brand-rea">REA</span><span class="brand-lab">LAB</span></a>
+      <a href="#inicio" class="brand footer-brand" data-cursor="hover"><img class="brand-logo" src="logo.png" alt="Krealab" /></a>
       <div class="footer-cols">
         <div class="footer-col">
           <h5>Navega</h5>
@@ -231,8 +256,8 @@
         </div>
         <div class="footer-col">
           <h5>Contacto</h5>
-          <a href="mailto:hola@krealab.digital" data-cursor="hover">hola@krealab.digital</a>
-          <a href="tel:+10000000000" data-cursor="hover">+1 (000) 000 0000</a>
+          <a href="mailto:ventas@somoskrealab.com" data-cursor="hover">ventas@somoskrealab.com</a>
+          <a href="tel:+584121698252" data-cursor="hover">+58 412-1698252</a>
         </div>
       </div>
     </div>
@@ -297,6 +322,47 @@
         </div>
       </div>
       <div class="admin-list" id="adminList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONTACTO -->
+  <div class="admin-overlay" id="contactOverlay">
+    <div class="admin-panel contact-panel" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+      <button class="admin-close" id="contactClose" type="button" aria-label="Cerrar">✕</button>
+      <div id="contactFormWrap">
+        <span class="contact-tag">[ Contacto ]</span>
+        <h3 id="contactTitle">Empecemos tu proyecto</h3>
+        <p class="admin-note" style="margin-bottom:0">Cuéntanos tu idea y te respondemos con una ruta clara.</p>
+        <form class="admin-form contact-form" id="contactForm">
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label>Nombre
+            <input type="text" name="nombre" id="cNombre" required maxlength="120" autocomplete="name" />
+          </label>
+          <label>Correo electrónico
+            <input type="email" name="correo" required maxlength="160" autocomplete="email" />
+          </label>
+          <label>Servicio de interés
+            <select name="servicio">
+              <option>Identidad de Marca</option>
+              <option>Desarrollo Inteligente</option>
+              <option>Campañas de Marketing</option>
+              <option>Visualización 3D</option>
+              <option>Otro</option>
+            </select>
+          </label>
+          <label>Cuéntanos tu idea
+            <textarea name="mensaje" rows="4" required minlength="10" maxlength="4000"></textarea>
+          </label>
+          <button type="submit" class="btn-primary contact-submit" id="contactSubmit">Enviar mensaje <span class="arrow">→</span></button>
+          <p class="contact-err" id="contactErr" role="alert" hidden>No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos a <a href="mailto:ventas@somoskrealab.com">ventas@somoskrealab.com</a></p>
+          <p class="contact-foot">Tu mensaje llegará a ventas@somoskrealab.com</p>
+        </form>
+      </div>
+      <div class="contact-ok" id="contactOk" hidden>
+        <h3 style="margin:0">¡Gracias!</h3>
+        <p>Recibimos tu mensaje. Te respondemos en menos de 48 horas.</p>
+        <button type="button" class="btn-primary" id="contactDone">Cerrar</button>
+      </div>
     </div>
   </div>
 
