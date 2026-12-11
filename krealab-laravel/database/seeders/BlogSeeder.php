@@ -16,21 +16,48 @@ class BlogSeeder extends Seeder
 {
     private const COVERS_DIR = 'uploads/blog';
 
+    /** URLs que cambiaron: la vieja se renombra a la nueva (y redirige con 301, ver config/krealab.php). */
+    private const RENAMED = [
+        'inteligencia-artificial-para-pymes-guia-practica' => 'inteligencia-artificial-para-pymes-en-venezuela',
+        'transformacion-digital-paso-a-paso' => 'transformacion-digital-en-venezuela-paso-a-paso',
+    ];
+
     public function run(): void
     {
+        foreach (self::RENAMED as $old => $new) {
+            if (! Post::where('slug', $new)->exists()) {
+                Post::where('slug', $old)->update(['slug' => $new]);
+            }
+        }
+
         foreach ($this->posts() as $i => $p) {
             $cover = $this->copyCover($p['slug']);
             $post = Post::where('slug', $p['slug'])->first();
+            $content = $this->content($p, $cover);
 
             if ($post) {
-                if (! $post->cover_path && $cover) {
+                // Si nadie lo editó desde el panel, se actualiza con la última versión.
+                if ($post->updated_at->equalTo($post->created_at)) {
+                    $post->timestamps = false;
+                    $post->forceFill($content + ['updated_at' => $post->created_at])->save();
+                } elseif (! $post->cover_path && $cover) {
                     $post->update(['cover_path' => $cover, 'cover_alt' => $p['cover_alt']]);
                 }
 
                 continue;
             }
 
-            Post::create([
+            Post::create($content + [
+                'is_published' => true,
+                // Uno cada dos días, el más reciente primero en la lista.
+                'published_at' => now()->subDays((count($this->posts()) - $i) * 2),
+            ]);
+        }
+    }
+
+    private function content(array $p, ?string $cover): array
+    {
+        return [
                 'slug' => $p['slug'],
                 'title' => $p['title'],
                 'category' => $p['category'],
@@ -42,11 +69,7 @@ class BlogSeeder extends Seeder
                 'meta_description' => $p['meta_description'],
                 'focus_keyword' => $p['focus_keyword'],
                 'tags' => $p['tags'],
-                'is_published' => true,
-                // Uno cada dos días, el más reciente primero en la lista.
-                'published_at' => now()->subDays((count($this->posts()) - $i) * 2),
-            ]);
-        }
+        ];
     }
 
     /** Copia la portada a public/uploads/blog (carpeta ignorada por git) y devuelve la ruta. */

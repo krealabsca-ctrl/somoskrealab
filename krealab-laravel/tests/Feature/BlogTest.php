@@ -125,4 +125,23 @@ class BlogTest extends TestCase
         $this->assertSame(10, Post::whereNotNull('cover_path')->count());
         $this->get('/blog/vision-computacional-que-es-y-como-usarla-en-tu-empresa')->assertOk()->assertSee('Control de calidad automatizado');
     }
+
+    public function test_seeder_upgrades_old_articles_without_duplicates(): void
+    {
+        // Así quedó producción con la primera versión del seeder.
+        Post::factory()->create(['slug' => 'transformacion-digital-paso-a-paso', 'title' => 'Viejo', 'body' => str_repeat('viejo ', 20)]);
+        $edited = Post::factory()->create(['slug' => 'vision-computacional-que-es-y-como-usarla-en-tu-empresa', 'title' => 'Editado a mano']);
+        $edited->forceFill(['updated_at' => now()->addMinute()])->save();
+
+        $this->seed(\Database\Seeders\BlogSeeder::class);
+
+        $this->assertSame(10, Post::count());
+        $this->assertSame('Transformación digital en Venezuela: guía paso a paso para empresas',
+            Post::where('slug', 'transformacion-digital-en-venezuela-paso-a-paso')->value('title'));
+        $this->assertSame('Editado a mano', $edited->fresh()->title);
+        $this->assertNotNull($edited->fresh()->cover_path);
+
+        $this->get('/blog/transformacion-digital-paso-a-paso')
+            ->assertRedirect('/blog/transformacion-digital-en-venezuela-paso-a-paso')->assertStatus(301);
+    }
 }
