@@ -44,7 +44,7 @@ class CreateAdmin extends Command
         );
 
         $this->info(($user->wasRecentlyCreated ? 'Administrador creado: ' : 'Contraseña actualizada: ').$user->email);
-        $this->line('Entra en: '.url(config('krealab.admin_path').'/login'));
+        $this->line('Entra en: '.url(config('krealab.admin_path')));
 
         return self::SUCCESS;
     }

@@ -34,9 +34,9 @@ class AdminTest extends TestCase
     {
         $project = Project::factory()->create();
 
-        $this->get("{$this->base}/proyectos")->assertRedirect("{$this->base}/login");
-        $this->post("{$this->base}/proyectos", ['title' => 'X', 'category' => 'Web'])->assertRedirect("{$this->base}/login");
-        $this->delete("{$this->base}/proyectos/{$project->id}")->assertRedirect("{$this->base}/login");
+        $this->get("{$this->base}/proyectos")->assertRedirect("{$this->base}");
+        $this->post("{$this->base}/proyectos", ['title' => 'X', 'category' => 'Web'])->assertRedirect("{$this->base}");
+        $this->delete("{$this->base}/proyectos/{$project->id}")->assertRedirect("{$this->base}");
 
         $this->assertDatabaseHas('projects', ['id' => $project->id]);
         $this->assertDatabaseCount('projects', 1);
@@ -46,11 +46,11 @@ class AdminTest extends TestCase
     {
         $user = User::factory()->create(['email' => 'admin@krealab.test']);
 
-        $this->post("{$this->base}/login", ['email' => 'admin@krealab.test', 'password' => 'mala'])
+        $this->post("{$this->base}", ['email' => 'admin@krealab.test', 'password' => 'mala'])
             ->assertSessionHasErrors('email');
         $this->assertGuest();
 
-        $this->post("{$this->base}/login", ['email' => 'admin@krealab.test', 'password' => 'Secreto-Seguro-123'])
+        $this->post("{$this->base}", ['email' => 'admin@krealab.test', 'password' => 'Secreto-Seguro-123'])
             ->assertRedirect("{$this->base}/proyectos");
         $this->assertAuthenticatedAs($user);
     }
@@ -60,9 +60,9 @@ class AdminTest extends TestCase
         User::factory()->create(['email' => 'admin@krealab.test']);
 
         for ($i = 0; $i < 5; $i++) {
-            $this->post("{$this->base}/login", ['email' => 'admin@krealab.test', 'password' => 'mala']);
+            $this->post("{$this->base}", ['email' => 'admin@krealab.test', 'password' => 'mala']);
         }
-        $this->post("{$this->base}/login", ['email' => 'admin@krealab.test', 'password' => 'Secreto-Seguro-123'])
+        $this->post("{$this->base}", ['email' => 'admin@krealab.test', 'password' => 'Secreto-Seguro-123'])
             ->assertStatus(429);
     }
 

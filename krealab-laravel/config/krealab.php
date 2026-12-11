@@ -3,7 +3,7 @@
 return [
 
     // Ruta secreta del panel (p. ej. "panel-kl-2026"). Cámbiala en .env.
-    'admin_path' => env('ADMIN_PATH', 'panel'),
+    'admin_path' => env('ADMIN_PATH', 'enterprise'),
 
     // A dónde llegan los mensajes del formulario.
     'contact_to' => env('CONTACT_TO', 'ventas@somoskrealab.com'),

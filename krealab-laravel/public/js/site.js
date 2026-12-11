@@ -28,26 +28,6 @@
     }, 140);
   }
 
-  /* ---------- Cursor personalizado ---------- */
-  const cursor = $('#cursor');
-  const dot = $('#cursorDot');
-  if (cursor && dot && window.matchMedia('(min-width:900px)').matches) {
-    let cx = 0, cy = 0, tx = 0, ty = 0;
-    window.addEventListener('mousemove', (e) => {
-      tx = e.clientX; ty = e.clientY;
-      dot.style.transform = `translate(${tx}px,${ty}px) translate(-50%,-50%)`;
-    });
-    const render = () => {
-      cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
-      cursor.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`;
-      requestAnimationFrame(render);
-    };
-    render();
-    const hoverSel = '[data-cursor="hover"], a, button';
-    document.addEventListener('mouseover', (e) => { if (e.target.closest(hoverSel)) cursor.classList.add('grow'); });
-    document.addEventListener('mouseout', (e) => { if (e.target.closest(hoverSel)) cursor.classList.remove('grow'); });
-  }
-
   /* ---------- Nav + barra de progreso ---------- */
   const nav = $('#nav');
   const progress = $('#scrollProgress');

@@ -36,8 +36,6 @@
     <script src="{{ asset('js/site.js') }}?v={{ filemtime(public_path('js/site.js')) }}" defer></script>
 </head>
 <body>
-    <div class="cursor" id="cursor"></div>
-    <div class="cursor-dot" id="cursorDot"></div>
 
     <div class="loader" id="loader">
         <img class="loader-logo-img" src="{{ asset('logo.png') }}" alt="Krealab">
@@ -272,6 +270,7 @@
         </div>
         <div class="footer-bottom">
             <p>© {{ date('Y') }} {{ $t['footer']['copy'] }}</p>
+            <a class="footer-enterprise" href="{{ route('admin.login') }}" rel="nofollow">Enterprise</a>
             <button class="go-up" id="goUp" data-cursor="hover">{{ $t['footer']['up'] }} ↑</button>
         </div>
     </footer>
