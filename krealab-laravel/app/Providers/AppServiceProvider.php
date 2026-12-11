@@ -13,7 +13,9 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        // Hosting con MariaDB/MyISAM: forzar InnoDB y claves de 191 caracteres.
+        config(["database.connections.mysql.engine" => "InnoDB"]);
+        \Illuminate\Database\Schema\Builder::defaultStringLength(191);
     }
 
     public function boot(): void
