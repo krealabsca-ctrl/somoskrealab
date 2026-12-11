@@ -1,0 +1,46 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Project;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class SiteTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_home_renders_in_three_languages(): void
+    {
+        $this->get('/')->assertOk()->assertSee('Tu historia');
+        $this->get('/en')->assertOk()->assertSee('Your story');
+        $this->get('/pt')->assertOk()->assertSee('A sua história');
+        $this->get('/fr')->assertNotFound();
+    }
+
+    public function test_only_published_projects_are_shown_and_there_is_no_admin_button(): void
+    {
+        Project::factory()->create(['title' => 'Proyecto Visible']);
+        Project::factory()->create(['title' => 'Proyecto Oculto', 'is_published' => false]);
+
+        $this->get('/')
+            ->assertSee('Proyecto Visible')
+            ->assertDontSee('Proyecto Oculto')
+            ->assertDontSee('Administrar portafolio');
+    }
+
+    public function test_project_text_is_escaped(): void
+    {
+        Project::factory()->create(['title' => '<script>alert(1)</script>']);
+
+        $this->get('/')->assertDontSee('<script>alert(1)</script>', false);
+    }
+
+    public function test_security_headers_are_present(): void
+    {
+        $this->get('/')
+            ->assertHeader('X-Frame-Options', 'DENY')
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('Content-Security-Policy');
+    }
+}
