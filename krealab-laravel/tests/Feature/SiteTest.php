@@ -26,7 +26,8 @@ class SiteTest extends TestCase
         $this->get('/')
             ->assertSee('Proyecto Visible')
             ->assertDontSee('Proyecto Oculto')
-            ->assertDontSee('Administrar portafolio');
+            ->assertDontSee('Administrar portafolio')
+            ->assertSee('href="'.route('admin.login').'"', false);
     }
 
     public function test_project_text_is_escaped(): void

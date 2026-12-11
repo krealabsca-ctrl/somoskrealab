@@ -31,16 +31,17 @@ Route::post('/contacto', ContactController::class)
 Route::prefix(config('krealab.admin_path'))->name('admin.')->group(function () {
 
     Route::middleware('guest')->group(function () {
-        Route::get('/login', [AuthController::class, 'create'])->name('login');
-        Route::post('/login', [AuthController::class, 'store'])
+        Route::get('/', [AuthController::class, 'create'])->name('login');
+        Route::post('/', [AuthController::class, 'store'])
             ->middleware('throttle:admin-login')
             ->name('login.store');
     });
 
+    Route::redirect('/login', '/'.config('krealab.admin_path'));
+
     Route::middleware(['auth', 'auth.session'])->group(function () {
         Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
 
-        Route::redirect('/', '/'.config('krealab.admin_path').'/proyectos')->name('home');
 
         Route::get('/proyectos', [ProjectController::class, 'index'])->name('projects.index');
         Route::get('/proyectos/nuevo', [ProjectController::class, 'create'])->name('projects.create');
