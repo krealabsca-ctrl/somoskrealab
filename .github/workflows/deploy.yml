@@ -25,7 +25,7 @@ jobs:
             git reset --hard origin/main
             cd krealab-laravel
             php artisan down --retry=15 || true
-            composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+            php ~/bin/composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
             php artisan migrate --force
             php artisan optimize:clear
             php artisan config:cache

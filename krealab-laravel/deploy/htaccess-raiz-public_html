@@ -1,13 +1,27 @@
-# SOLO si tu dominio principal no te deja cambiar la "Document Root" en cPanel.
-# Guarda este archivo como public_html/.htaccess: manda todo a krealab-laravel/public
-# y bloquea el acceso directo al código (.env, vendor, storage...).
+# public_html/.htaccess — manda todo a Laravel (krealab-laravel/public)
+# en un solo nivel, compatible con LiteSpeed.
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
 <IfModule mod_rewrite.c>
-    RewriteEngine On
+RewriteEngine On
 
-    # Nada de archivos ocultos ni carpetas internas
-    RewriteRule (^|/)\.(?!well-known) - [F,L]
-    RewriteRule ^(krealab-next|krealab-laravel/(?!public/)) - [F,L]
+# Bloquear archivos ocultos (.env, .git...) y el código fuera de /public
+RewriteRule (^|/)\.(?!well-known) - [F,L]
+RewriteRule ^krealab-laravel/(?!public/) - [F,L]
 
-    RewriteCond %{REQUEST_URI} !^/krealab-laravel/public/
-    RewriteRule ^(.*)$ krealab-laravel/public/$1 [L]
+# Pasar el encabezado Authorization
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Ya reescrito: no tocar
+RewriteCond %{REQUEST_URI} ^/krealab-laravel/public/
+RewriteRule ^ - [L]
+
+# Archivos reales de /public (css, js, imágenes, uploads)
+RewriteCond %{DOCUMENT_ROOT}/krealab-laravel/public/$1 -f
+RewriteRule ^(.*)$ krealab-laravel/public/$1 [L]
+
+# Todo lo demás lo atiende Laravel
+RewriteRule ^ krealab-laravel/public/index.php [L]
 </IfModule>
