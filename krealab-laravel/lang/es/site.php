@@ -3,6 +3,7 @@
 // Textos del sitio público (es). Edita aquí para cambiar cualquier texto.
 return [
   'nav' => [
+    'blog' => 'Blog',
     'inicio' => 'Inicio',
     'estudio' => 'Estudio',
     'trabajo' => 'Trabajo',
@@ -22,6 +23,7 @@ return [
     'scroll' => 'Desliza para explorar',
   ],
   'marquee' => [
+    'IA & Visión Computacional',
     'Identidad de Marca',
     'Desarrollo Web & Apps',
     'Marketing Digital',
@@ -50,6 +52,16 @@ return [
     'tag' => '[ Qué hacemos ]',
     'h2' => 'Servicios que ofrecemos al público',
     'items' => [
+      [
+        'title' => 'Inteligencia Artificial & Visión Computacional',
+        'desc' => 'Sistemas que ven y entienden: detección de objetos, conteo, control de calidad, OCR, reconocimiento de placas y analítica de video en tiempo real. Integramos modelos de IA a tus cámaras y procesos para automatizar decisiones.',
+        'tags' => [
+          'Visión artificial',
+          'IA',
+          'OCR',
+          'Analítica de video',
+        ],
+      ],
       [
         'title' => 'Identidad de Marca',
         'desc' => 'Logotipos, sistemas tipográficos, paletas de color y guías de voz. Construimos una voz de marca consistente para que cada mensaje se alinee con tus valores, tono y objetivos.',
@@ -151,7 +163,19 @@ return [
     'errInvalid' => 'Revisa los campos: nombre, un correo válido y un mensaje de al menos 10 caracteres.',
   ],
   'meta' => [
-    'title' => 'Krealab — Agencia Digital · Creamos, diseñamos, lanzamos',
-    'description' => 'Krealab es un laboratorio creativo digital. Identidad de marca, desarrollo web y apps, marketing y visualización 3D. Tu historia construye nuestra historia.',
+    'title' => 'Krealab — Agencia de IA, Visión Computacional y Desarrollo Digital',
+    'description' => 'Laboratorio de tecnología digital: inteligencia artificial, visión computacional, desarrollo web y apps, branding, marketing y 3D. Creamos, diseñamos y lanzamos.',
+  ],
+  'clients' => [
+    'tag' => '[ Clientes ]',
+    'h2' => 'Empresas que confían en nosotros',
+    'visit' => 'Visitar el sitio de',
+  ],
+  'latest' => [
+    'tag' => '[ Blog ]',
+    'h2' => 'Ideas desde el laboratorio',
+    'intro' => 'Guías y casos reales sobre IA, visión computacional y transformación digital.',
+    'all' => 'Ver todos los artículos',
+    'read' => 'min de lectura',
   ],
 ];

@@ -280,3 +280,36 @@ img{ display:block; max-width:100%; }
   .adm-seg{ width:100%; overflow-x:auto; }
 }
 @media (prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; } }
+
+/* ---------- Blog ---------- */
+.adm-posts .adm-list-head,.adm-posts .adm-row{ grid-template-columns:minmax(0,1fr) 190px 150px 120px; }
+.adm-row-actions{ display:flex; gap:6px; justify-content:flex-end; }
+.adm-slug{ display:flex; align-items:center; gap:6px; }
+.adm-slug small{ color:var(--muted); }
+.adm-slug input{ flex:1; }
+.adm-mono{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.9rem; line-height:1.6; }
+.adm-help code{ background:rgba(120,190,255,.1); padding:1px 5px; border-radius:4px; }
+.adm-cover-now{ width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:10px; margin-top:12px; }
+.adm-serp{ background:#fff; color:#202124; border-radius:10px; padding:14px 16px; margin-bottom:14px; font-family:arial,sans-serif; }
+.adm-serp small{ display:block; color:#4d5156; font-size:.78rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.adm-serp b{ display:block; color:#1a0dab; font-size:1.05rem; font-weight:400; margin:4px 0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.adm-serp p{ font-size:.85rem; line-height:1.45; color:#4d5156; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.adm-seo-checks{ list-style:none; margin:0 0 14px; padding:0; display:grid; gap:6px; font-size:.84rem; }
+.adm-seo-checks li::before{ content:'○'; margin-right:8px; color:var(--muted); }
+.adm-seo-checks li.ok{ color:var(--text); }
+.adm-seo-checks li.ok::before{ content:'●'; color:#3ddc97; }
+
+/* ---------- Clientes ---------- */
+.adm-client-form{ margin-bottom:22px; }
+.adm-client-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.adm-client-foot{ display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-top:6px; }
+.adm-client-foot > div{ margin-left:auto; display:flex; gap:10px; }
+.adm-clients .adm-list-head,.adm-clients .adm-row{ grid-template-columns:44px minmax(0,1fr) 180px 110px 90px; }
+.adm-thumb-logo{ object-fit:contain; background:rgba(255,255,255,.06); padding:4px; }
+.adm-ellipsis{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+@media (max-width:1100px){
+  .adm-client-grid{ grid-template-columns:1fr 1fr; }
+  .adm-posts .adm-row{ grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"p a" "c pub"; }
+  .adm-clients .adm-row{ grid-template-columns:32px minmax(0,1fr) auto; grid-template-areas:"o p a" "o u pub"; }
+}
+@media (max-width:600px){ .adm-client-grid{ grid-template-columns:1fr; } }

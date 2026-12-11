@@ -3,6 +3,7 @@
 // Textos del sitio público (pt). Edita aquí para cambiar cualquier texto.
 return [
   'nav' => [
+    'blog' => 'Blog',
     'inicio' => 'Início',
     'estudio' => 'Estúdio',
     'trabajo' => 'Trabalho',
@@ -22,6 +23,7 @@ return [
     'scroll' => 'Deslize para explorar',
   ],
   'marquee' => [
+    'IA & Visão Computacional',
     'Identidade de Marca',
     'Desenvolvimento Web & Apps',
     'Marketing Digital',
@@ -50,6 +52,16 @@ return [
     'tag' => '[ O que fazemos ]',
     'h2' => 'Serviços que oferecemos',
     'items' => [
+      [
+        'title' => 'Inteligência Artificial & Visão Computacional',
+        'desc' => 'Sistemas que veem e entendem: detecção de objetos, contagem, controle de qualidade, OCR, reconhecimento de placas e análise de vídeo em tempo real. Integramos modelos de IA às suas câmeras e processos para automatizar decisões.',
+        'tags' => [
+          'Visão computacional',
+          'IA',
+          'OCR',
+          'Análise de vídeo',
+        ],
+      ],
       [
         'title' => 'Identidade de Marca',
         'desc' => 'Logotipos, sistemas tipográficos, paletas de cores e guias de voz. Construímos uma voz de marca consistente para que cada mensagem esteja alinhada com os seus valores, tom e objetivos.',
@@ -151,7 +163,19 @@ return [
     'errInvalid' => 'Verifique os campos: nome, um e-mail válido e uma mensagem de pelo menos 10 caracteres.',
   ],
   'meta' => [
-    'title' => 'Krealab — Agência Digital · Criamos, desenhamos, lançamos',
-    'description' => 'A Krealab é um laboratório criativo digital. Identidade de marca, desenvolvimento web e apps, marketing e visualização 3D.',
+    'title' => 'Krealab — Agência de IA, Visão Computacional e Desenvolvimento Digital',
+    'description' => 'Laboratório de tecnologia digital: inteligência artificial, visão computacional, desenvolvimento web e apps, branding, marketing e 3D. Criamos, desenhamos e lançamos.',
+  ],
+  'clients' => [
+    'tag' => '[ Clientes ]',
+    'h2' => 'Empresas que confiam em nós',
+    'visit' => 'Visitar o site de',
+  ],
+  'latest' => [
+    'tag' => '[ Blog ]',
+    'h2' => 'Ideias do laboratório',
+    'intro' => 'Guias e casos reais sobre IA, visão computacional e transformação digital (em espanhol).',
+    'all' => 'Ver todos os artigos',
+    'read' => 'min de leitura',
   ],
 ];

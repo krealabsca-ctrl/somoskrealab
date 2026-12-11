@@ -11,19 +11,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $t['meta']['title'] }}</title>
-    <meta name="description" content="{{ $t['meta']['description'] }}">
-    <link rel="canonical" href="{{ $urlFor($lang) }}">
-    @foreach ($locales as $l)
-        <link rel="alternate" hreflang="{{ $l }}" href="{{ $urlFor($l) }}">
-    @endforeach
-    <link rel="alternate" hreflang="x-default" href="{{ route('home') }}">
-
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ $t['meta']['title'] }}">
-    <meta property="og:description" content="{{ $t['meta']['description'] }}">
-    <meta property="og:url" content="{{ $urlFor($lang) }}">
-    <meta property="og:image" content="{{ asset('logo.png') }}">
+    @include('site._seo', ['seo' => [
+        'title' => $t['meta']['title'],
+        'description' => $t['meta']['description'],
+        'canonical' => $urlFor($lang),
+        'alternates' => collect($locales)->mapWithKeys(fn ($l) => [$l => $urlFor($l)])->all(),
+    ]])
+    {!! \App\Support\Schema::render(\App\Support\Schema::organization(), \App\Support\Schema::website()) !!}
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,30 +44,7 @@
     <div class="scroll-progress" id="scrollProgress"></div>
 
     {{-- NAV --}}
-    <header class="nav" id="nav">
-        <a href="#inicio" class="brand" data-cursor="hover">
-            <img class="brand-logo" src="{{ asset('logo.png') }}" alt="Krealab">
-        </a>
-        <nav class="nav-links">
-            <a href="#inicio" data-cursor="hover">{{ $t['nav']['inicio'] }}</a>
-            <a href="#estudio" data-cursor="hover">{{ $t['nav']['estudio'] }}</a>
-            <a href="#trabajo" data-cursor="hover">{{ $t['nav']['trabajo'] }}</a>
-            <a href="#servicios" data-cursor="hover">{{ $t['nav']['servicios'] }}</a>
-            <a href="#contacto" data-cursor="hover">{{ $t['nav']['contacto'] }}</a>
-        </nav>
-        <div class="nav-right">
-            <div class="lang-switch" role="group" aria-label="Idioma">
-                @foreach ($locales as $l)
-                    <a href="{{ $urlFor($l) }}" class="lang-btn{{ $lang === $l ? ' active' : '' }}" data-cursor="hover"
-                       hreflang="{{ $l }}" @if ($lang === $l) aria-current="true" @endif>{{ strtoupper($l) }}</a>
-                @endforeach
-            </div>
-            <button type="button" class="btn-chat" data-open-contact data-cursor="hover">
-                <span class="dot"></span> {{ $t['nav']['chat'] }}
-            </button>
-        </div>
-        <button class="nav-toggle" id="navToggle" aria-label="Menú"><span></span><span></span></button>
-    </header>
+    @include('site._nav', ['onHome' => true])
 
     {{-- HERO --}}
     <section class="hero" id="inicio">
@@ -128,6 +99,31 @@
             </div>
         </div>
     </section>
+
+    {{-- CLIENTES --}}
+    @if ($clients->isNotEmpty())
+        <section class="clients" id="clientes" aria-labelledby="clientsTitle">
+            <div class="section-head clients-head">
+                <span class="tag reveal">{{ $t['clients']['tag'] }}</span>
+                <h2 class="clients-title reveal" id="clientsTitle">{{ $t['clients']['h2'] }}</h2>
+            </div>
+            <ul class="clients-grid">
+                @foreach ($clients as $c)
+                    <li class="client reveal">
+                        @if ($c->url)
+                            <a href="{{ $c->url }}" target="_blank" rel="noopener" title="{{ $t['clients']['visit'] }} {{ $c->name }}">
+                        @endif
+                        @if ($c->logoUrl())
+                            <img src="{{ $c->logoUrl() }}" alt="{{ $c->name }}" loading="lazy" decoding="async">
+                        @else
+                            <span class="client-name">{{ $c->name }}</span>
+                        @endif
+                        @if ($c->url)</a>@endif
+                    </li>
+                @endforeach
+            </ul>
+        </section>
+    @endif
 
     {{-- PORTAFOLIO (solo lectura; se administra desde el panel) --}}
     <section class="work" id="trabajo">
@@ -218,6 +214,32 @@
         </div>
     </section>
 
+    {{-- BLOG --}}
+    @if ($latestPosts->isNotEmpty())
+        <section class="latest" aria-labelledby="latestTitle">
+            <div class="section-head work-head">
+                <div>
+                    <span class="tag reveal">{{ $t['latest']['tag'] }}</span>
+                    <h2 class="latest-title reveal" id="latestTitle">{{ $t['latest']['h2'] }}</h2>
+                </div>
+                <div class="work-head-right reveal">
+                    <p>{{ $t['latest']['intro'] }}</p>
+                    <a href="{{ route('blog.index') }}" class="latest-all">{{ $t['latest']['all'] }} →</a>
+                </div>
+            </div>
+            <div class="latest-grid">
+                @foreach ($latestPosts as $post)
+                    <a href="{{ $post->url() }}" class="latest-card reveal">
+                        <span class="latest-cat">{{ $post->categoryLabel() }}</span>
+                        <h3>{{ $post->title }}</h3>
+                        @if ($post->excerpt)<p>{{ \Illuminate\Support\Str::limit($post->excerpt, 140) }}</p>@endif
+                        <small>{{ $post->readingMinutes() }} {{ $t['latest']['read'] }} →</small>
+                    </a>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     {{-- CTA --}}
     <section class="cta" id="contacto">
         <div class="cta-card">
@@ -241,39 +263,7 @@
     </section>
 
     {{-- FOOTER --}}
-    <footer class="footer">
-        <div class="footer-top">
-            <a href="#inicio" class="brand footer-brand" data-cursor="hover">
-                <img class="brand-logo" src="{{ asset('logo.png') }}" alt="Krealab">
-            </a>
-            <div class="footer-cols">
-                <div class="footer-col">
-                    <h5>{{ $t['footer']['navega'] }}</h5>
-                    <a href="#inicio" data-cursor="hover">{{ $t['nav']['inicio'] }}</a>
-                    <a href="#estudio" data-cursor="hover">{{ $t['nav']['estudio'] }}</a>
-                    <a href="#trabajo" data-cursor="hover">{{ $t['nav']['trabajo'] }}</a>
-                    <a href="#servicios" data-cursor="hover">{{ $t['nav']['servicios'] }}</a>
-                </div>
-                <div class="footer-col">
-                    <h5>{{ $t['footer']['social'] }}</h5>
-                    <a href="#" data-cursor="hover">LinkedIn</a>
-                    <a href="#" data-cursor="hover">Instagram</a>
-                    <a href="#" data-cursor="hover">Behance</a>
-                    <a href="#" data-cursor="hover">X / Twitter</a>
-                </div>
-                <div class="footer-col">
-                    <h5>{{ $t['footer']['contacto'] }}</h5>
-                    <a href="mailto:ventas@somoskrealab.com" data-cursor="hover">ventas@somoskrealab.com</a>
-                    <a href="tel:+584121698252" data-cursor="hover">+58 412-1698252</a>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>© {{ date('Y') }} {{ $t['footer']['copy'] }}</p>
-            <a class="footer-enterprise" href="{{ route('admin.login') }}" rel="nofollow">Enterprise</a>
-            <button class="go-up" id="goUp" data-cursor="hover">{{ $t['footer']['up'] }} ↑</button>
-        </div>
-    </footer>
+    @include('site._footer', ['onHome' => true])
 
     {{-- MODAL DE CONTACTO --}}
     <div class="admin-overlay" id="contactOverlay">

@@ -31,6 +31,28 @@ return [
         '3D' => '3D',
     ],
 
+    // Categorías del blog (clave en la URL => nombre visible).
+    'blog_categories' => [
+        'ia' => 'IA & Visión Computacional',
+        'desarrollo' => 'Desarrollo Web & Apps',
+        'transformacion' => 'Transformación Digital',
+        'marketing' => 'Marketing & SEO',
+        'branding' => 'Branding & Diseño',
+        '3d' => 'Visualización 3D',
+    ],
+
+    // Datos de la empresa para SEO (datos estructurados de Google).
+    'company' => [
+        'name' => 'Krealab',
+        'legal_name' => 'Krealab — Laboratorio Creativo Digital',
+        'email' => 'ventas@somoskrealab.com',
+        'phone' => '+58 412-1698252',
+        'country' => 'VE',
+        'founded' => '2024',
+        'instagram' => 'https://www.instagram.com/somoskrealab/',
+        'linkedin' => env('COMPANY_LINKEDIN_URL'),
+    ],
+
     // Imágenes del portafolio.
     'images' => [
         'max_kb' => 6144,          // 6 MB por archivo subido

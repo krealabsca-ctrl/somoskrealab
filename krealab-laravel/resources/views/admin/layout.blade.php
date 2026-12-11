@@ -25,6 +25,12 @@
             <a href="{{ route('admin.projects.index') }}" @class(['active' => request()->routeIs('admin.projects.*')])>
                 @include('admin.partials.icon', ['name' => 'grid']) Portafolio
             </a>
+            <a href="{{ route('admin.posts.index') }}" @class(['active' => request()->routeIs('admin.posts.*')])>
+                @include('admin.partials.icon', ['name' => 'edit']) Blog
+            </a>
+            <a href="{{ route('admin.clients.index') }}" @class(['active' => request()->routeIs('admin.clients.*')])>
+                @include('admin.partials.icon', ['name' => 'star']) Clientes
+            </a>
             <a href="{{ route('admin.messages.index') }}" @class(['active' => request()->routeIs('admin.messages.*')])>
                 @include('admin.partials.icon', ['name' => 'mail']) Mensajes
                 @if ($unreadCount)<span class="adm-badge">{{ $unreadCount }}</span>@endif

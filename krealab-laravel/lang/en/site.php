@@ -3,6 +3,7 @@
 // Textos del sitio público (en). Edita aquí para cambiar cualquier texto.
 return [
   'nav' => [
+    'blog' => 'Blog',
     'inicio' => 'Home',
     'estudio' => 'Studio',
     'trabajo' => 'Work',
@@ -22,6 +23,7 @@ return [
     'scroll' => 'Scroll to explore',
   ],
   'marquee' => [
+    'AI & Computer Vision',
     'Brand Identity',
     'Web & App Development',
     'Digital Marketing',
@@ -50,6 +52,16 @@ return [
     'tag' => '[ What we do ]',
     'h2' => 'Services we offer',
     'items' => [
+      [
+        'title' => 'Artificial Intelligence & Computer Vision',
+        'desc' => 'Systems that see and understand: object detection, counting, quality control, OCR, license plate recognition and real-time video analytics. We plug AI models into your cameras and processes to automate decisions.',
+        'tags' => [
+          'Computer vision',
+          'AI',
+          'OCR',
+          'Video analytics',
+        ],
+      ],
       [
         'title' => 'Brand Identity',
         'desc' => 'Logos, type systems, color palettes and voice guidelines. We build a consistent brand voice so every message aligns with your values, tone and goals.',
@@ -151,7 +163,19 @@ return [
     'errInvalid' => 'Check the fields: name, a valid email and a message of at least 10 characters.',
   ],
   'meta' => [
-    'title' => 'Krealab — Digital Agency · We create, design, launch',
-    'description' => 'Krealab is a digital creative lab. Brand identity, web and app development, marketing and 3D visualization. Your story builds our story.',
+    'title' => 'Krealab — AI, Computer Vision & Digital Development Agency',
+    'description' => 'Digital technology lab: artificial intelligence, computer vision, web and app development, branding, marketing and 3D. We create, design and launch.',
+  ],
+  'clients' => [
+    'tag' => '[ Clients ]',
+    'h2' => 'Companies that trust us',
+    'visit' => 'Visit the website of',
+  ],
+  'latest' => [
+    'tag' => '[ Blog ]',
+    'h2' => 'Ideas from the lab',
+    'intro' => 'Guides and real cases on AI, computer vision and digital transformation (in Spanish).',
+    'all' => 'See all articles',
+    'read' => 'min read',
   ],
 ];
