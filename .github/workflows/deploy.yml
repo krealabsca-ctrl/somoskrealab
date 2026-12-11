@@ -23,6 +23,9 @@ jobs:
             cd "${{ secrets.DEPLOY_PATH }}"
             git fetch origin main
             git reset --hard origin/main
+            git clean -fd -- "Claude outputs" || true
+            rm -rf "Claude outputs"
+            cp krealab-laravel/deploy/htaccess-raiz-public_html .htaccess
             cd krealab-laravel
             php artisan down --retry=15 || true
             php ~/bin/composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
