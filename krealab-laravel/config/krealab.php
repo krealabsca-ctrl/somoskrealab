@@ -41,6 +41,12 @@ return [
         '3d' => 'Visualización 3D',
     ],
 
+    // Artículos que cambiaron de URL: la vieja redirige (301) a la nueva.
+    'blog_redirects' => [
+        'inteligencia-artificial-para-pymes-guia-practica' => 'inteligencia-artificial-para-pymes-en-venezuela',
+        'transformacion-digital-paso-a-paso' => 'transformacion-digital-en-venezuela-paso-a-paso',
+    ],
+
     // Datos de la empresa para SEO (datos estructurados de Google).
     'company' => [
         'name' => 'Krealab',

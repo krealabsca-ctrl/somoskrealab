@@ -1,6 +1,6 @@
 "Transformación digital" se ha usado tanto que casi perdió significado. Para nosotros es simple: **usar tecnología para que tu empresa venda más, opere mejor y decida con datos**. No se trata de comprar software, sino de cambiar cómo trabajas.
 
-Esta guía resume los pasos que seguimos con nuestros clientes para pasar de procesos manuales a una operación digital, con la inteligencia artificial como acelerador.
+En Venezuela, donde muchas empresas crecieron a punta de cuadernos, hojas de Excel y grupos de WhatsApp, el salto digital es una de las inversiones con mejor retorno. Esta guía resume los pasos que seguimos con nuestros clientes para pasar de procesos manuales a una operación digital, con la inteligencia artificial como acelerador.
 
 ## Paso 1: diagnóstico honesto
 
@@ -16,7 +16,7 @@ El resultado debe ser una lista corta de **cuellos de botella con costo estimado
 
 La mayoría de los problemas vienen de información dispersa. El primer gran salto es tener **una sola fuente de verdad**: un sistema (a medida o comercial) donde vivan clientes, productos, pedidos e inventario, accesible desde cualquier lugar.
 
-Sin esta base, la IA no tiene de dónde aprender.
+Sin esta base, la IA no tiene de dónde aprender. Si hoy dependes de hojas de cálculo, lee [del Excel a un sistema a medida](/blog/de-excel-a-un-sistema-a-medida).
 
 ## Paso 3: presencia digital que convierte
 
@@ -26,6 +26,8 @@ Tu sitio web no es un folleto: es tu mejor vendedor. Debe:
 - Explicar con claridad qué haces y para quién.
 - Tener un camino directo al contacto o la compra.
 - Estar optimizado para buscadores (**SEO técnico** y contenido útil, como este blog).
+
+Te contamos qué debe tener en [página web para empresas en Venezuela](/blog/pagina-web-para-empresas-en-venezuela).
 
 Una marca sólida y coherente multiplica el efecto de cada inversión en marketing.
 
@@ -41,7 +43,7 @@ Aquí la IA empieza a rendir de verdad:
 - **Asistentes inteligentes** que atienden clientes y consultan tu información interna.
 - **Modelos predictivos** para anticipar demanda y optimizar compras.
 
-Si no sabes por dónde empezar, revisa [cómo aplicar inteligencia artificial en una pyme](/blog/inteligencia-artificial-para-pymes-guia-practica).
+Si no sabes por dónde empezar, revisa [cómo aplicar inteligencia artificial en una pyme](/blog/inteligencia-artificial-para-pymes-en-venezuela).
 
 ## Paso 6: mide y mejora
 

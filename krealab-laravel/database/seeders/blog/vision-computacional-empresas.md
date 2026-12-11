@@ -14,16 +14,16 @@ Para lograrlo se entrenan **modelos de deep learning** (redes neuronales convolu
 Una cámara sobre la línea de producción detecta defectos (rayas, abolladuras, etiquetas mal puestas, piezas incompletas) más rápido y con más constancia que la inspección manual. La máquina no se cansa a las 4 de la tarde.
 
 ### 2. Conteo y control de inventario
-Contar sacos, cajas, vehículos o personas de forma automática. En almacenes, el conteo por visión elimina diferencias de inventario y reduce horas de trabajo repetitivo.
+Contar sacos, cajas, vehículos o personas de forma automática. En almacenes, el conteo por visión reduce diferencias de inventario y horas de trabajo repetitivo. Te lo contamos en [control de inventario con visión computacional](/blog/control-de-inventario-con-vision-computacional).
 
 ### 3. Seguridad industrial (EPP)
-Detección en tiempo real de personal sin casco, chaleco o guantes, o de personas que entran a zonas restringidas. El sistema alerta al supervisor en el momento, no en el reporte del mes siguiente.
+Detección en tiempo real de personal sin casco, chaleco o guantes, o de personas que entran a zonas restringidas. El sistema alerta al supervisor en el momento, no en el reporte del mes siguiente. Más en [cámaras de seguridad con inteligencia artificial](/blog/camaras-de-seguridad-con-inteligencia-artificial).
 
 ### 4. Reconocimiento de placas (LPR/ANPR)
-Control de acceso a estacionamientos, urbanizaciones y patios de carga sin tarjetas ni tickets, con registro automático de entradas y salidas.
+Control de acceso a estacionamientos, urbanizaciones y patios de carga sin tarjetas ni tickets, con registro automático de entradas y salidas. Lo explicamos en detalle en [reconocimiento de placas en Venezuela](/blog/reconocimiento-de-placas-lpr-en-venezuela).
 
 ### 5. OCR inteligente de documentos
-Leer facturas, cédulas, guías de despacho o formularios y convertirlos en datos estructurados para tu ERP. Combinado con modelos de lenguaje, el sistema entiende el contexto y no solo copia letras.
+Leer facturas, cédulas, guías de despacho o formularios y convertirlos en datos estructurados para tu ERP (ver [OCR con IA](/blog/ocr-con-ia-lectura-automatica-de-facturas-y-documentos)). Combinado con modelos de lenguaje, el sistema entiende el contexto y no solo copia letras.
 
 ### 6. Analítica de retail
 Mapas de calor de tiendas, tiempo de espera en cajas, conteo de visitantes y detección de anaqueles vacíos. Decisiones de *layout* basadas en datos, no en intuición.
@@ -37,7 +37,7 @@ Depende de tres factores:
 
 - **Complejidad del problema:** contar cajas iguales es más sencillo que detectar defectos de 1 mm en superficies brillantes.
 - **Datos disponibles:** si ya tienes video o fotos históricas, el entrenamiento es más rápido y barato.
-- **Dónde se procesa:** en la nube, en un servidor local o en dispositivos *edge* junto a la cámara (sin depender de internet).
+- **Dónde se procesa:** en la nube, en un servidor local o en dispositivos *edge* junto a la cámara. En Venezuela solemos recomendar el procesamiento local, para que el sistema siga funcionando ante fallas de internet.
 
 La recomendación es empezar con una **prueba de concepto de 4 a 6 semanas** sobre un solo caso de uso con retorno claro. Si el modelo alcanza la precisión acordada, se escala.
 

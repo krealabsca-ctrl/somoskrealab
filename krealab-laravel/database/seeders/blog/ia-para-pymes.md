@@ -1,6 +1,6 @@
-Se habla tanto de **inteligencia artificial** que es fácil pensar que es algo para gigantes tecnológicos. La realidad es distinta: las pymes son las que más rápido pueden capturar valor de la IA, porque tienen procesos más cortos, menos burocracia y decisiones que se toman en días.
+Se habla tanto de **inteligencia artificial** que es fácil pensar que es algo para gigantes tecnológicos o para empresas de otros países. La realidad es distinta: las pymes son las que más rápido pueden capturar valor de la IA, porque tienen procesos más cortos, menos burocracia y decisiones que se toman en días.
 
-Esta es una guía práctica para identificar dónde la IA te ahorra tiempo o dinero, cómo priorizar y qué esperar de un primer proyecto.
+En Venezuela esto se nota todavía más: equipos pequeños que hacen de todo, ventas que llegan casi siempre por WhatsApp y la necesidad de hacer más con menos. Esta es una guía práctica para identificar dónde la IA te ahorra tiempo o dinero, cómo priorizar y qué esperar de un primer proyecto.
 
 ## Primero: ¿qué tipo de IA necesita tu empresa?
 
@@ -41,6 +41,13 @@ Generación de borradores de contenido, análisis de comentarios de clientes y s
 - **Datos:** casi siempre hay que limpiarlos y organizarlos. Es parte del trabajo, no un obstáculo.
 - **Precisión:** ningún sistema es perfecto. Lo importante es que sea **mejor que el proceso actual** y que los casos dudosos se deriven a una persona.
 - **Adopción:** el éxito depende de que el equipo lo use. Por eso diseñamos la interfaz junto a quienes lo van a operar.
+
+## Lo que cambia al implementar IA en Venezuela
+
+- **Conectividad y electricidad:** diseñamos soluciones que sigan funcionando ante cortes de internet o de luz, procesando en equipos locales y sincronizando cuando vuelve la conexión.
+- **Multimoneda:** los sistemas deben manejar dólares y bolívares, tasas de cambio y métodos de pago locales como pago móvil y transferencias.
+- **WhatsApp primero:** gran parte de la atención y las ventas ocurre ahí, así que es el canal natural para un asistente con IA. Lo explicamos en [automatización de WhatsApp con IA](/blog/automatizacion-de-whatsapp-con-ia-para-negocios).
+- **Presupuestos ajustados:** empezar por un caso de uso pequeño y rentable es la regla, no la excepción.
 
 ## Seguridad y privacidad: lo que no puede faltar
 

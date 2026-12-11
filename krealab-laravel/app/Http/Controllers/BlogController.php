@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -29,8 +30,12 @@ class BlogController extends Controller
         ]);
     }
 
-    public function show(string $slug): View
+    public function show(string $slug): View|RedirectResponse
     {
+        if ($new = config('krealab.blog_redirects')[$slug] ?? null) {
+            return redirect()->route('blog.show', $new, 301);
+        }
+
         $post = Post::live()->where('slug', $slug)->with('author')->firstOrFail();
 
         $related = Post::live()
