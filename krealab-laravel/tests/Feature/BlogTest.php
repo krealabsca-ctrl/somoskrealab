@@ -121,7 +121,8 @@ class BlogTest extends TestCase
     {
         $this->seed(\Database\Seeders\BlogSeeder::class);
         $this->seed(\Database\Seeders\BlogSeeder::class); // idempotente
-        $this->assertSame(3, Post::count());
+        $this->assertSame(10, Post::count());
+        $this->assertSame(10, Post::whereNotNull('cover_path')->count());
         $this->get('/blog/vision-computacional-que-es-y-como-usarla-en-tu-empresa')->assertOk()->assertSee('Control de calidad automatizado');
     }
 }
