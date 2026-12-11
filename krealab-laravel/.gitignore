@@ -1,0 +1,17 @@
+/.phpunit.cache
+/node_modules
+/public/hot
+/public/storage
+/public/uploads/projects/*
+!/public/uploads/projects/.gitkeep
+/storage/*.key
+/vendor
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log
+.DS_Store
+/database/*.sqlite

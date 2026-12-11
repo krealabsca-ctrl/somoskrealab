@@ -1,0 +1,13 @@
+# SOLO si tu dominio principal no te deja cambiar la "Document Root" en cPanel.
+# Guarda este archivo como public_html/.htaccess: manda todo a krealab-laravel/public
+# y bloquea el acceso directo al código (.env, vendor, storage...).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Nada de archivos ocultos ni carpetas internas
+    RewriteRule (^|/)\.(?!well-known) - [F,L]
+    RewriteRule ^(krealab-next|krealab-laravel/(?!public/)) - [F,L]
+
+    RewriteCond %{REQUEST_URI} !^/krealab-laravel/public/
+    RewriteRule ^(.*)$ krealab-laravel/public/$1 [L]
+</IfModule>
