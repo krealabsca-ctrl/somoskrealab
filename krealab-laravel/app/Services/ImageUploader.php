@@ -18,8 +18,15 @@ class ImageUploader
 {
     private const DIR = 'uploads/projects';
 
-    public function store(UploadedFile $file): string
+    /** Carpetas permitidas dentro de /public. */
+    private const DIRS = ['uploads/projects', 'uploads/blog', 'uploads/clients'];
+
+    public function store(UploadedFile $file, string $dir = self::DIR): string
     {
+        if (! in_array($dir, self::DIRS, true)) {
+            throw new \InvalidArgumentException('Carpeta de subida no permitida.');
+        }
+
         $info = @getimagesize($file->getRealPath());
         if ($info === false) {
             $this->fail('El archivo no es una imagen válida.');
@@ -61,7 +68,8 @@ class ImageUploader
         imagecopyresampled($dst, $src, 0, 0, 0, 0, $newW, $newH, $width, $height);
         imagedestroy($src);
 
-        $dir = public_path(self::DIR);
+        $folder = $dir;
+        $dir = public_path($folder);
         if (! is_dir($dir)) {
             mkdir($dir, 0755, true);
         }
@@ -80,18 +88,19 @@ class ImageUploader
         }
         @chmod($path, 0644);
 
-        return self::DIR.'/'.$name;
+        return $folder.'/'.$name;
     }
 
     public function delete(?string $relativePath): void
     {
-        if (! $relativePath || ! str_starts_with($relativePath, self::DIR.'/')) {
-            return; // nunca borrar fuera de la carpeta de subidas
+        $folder = $relativePath ? dirname($relativePath) : null;
+        if (! $relativePath || ! in_array($folder, self::DIRS, true)) {
+            return; // nunca borrar fuera de las carpetas de subidas
         }
 
         $full = public_path($relativePath);
         $real = realpath($full);
-        $base = realpath(public_path(self::DIR));
+        $base = realpath(public_path($folder));
 
         if ($real && $base && str_starts_with($real, $base.DIRECTORY_SEPARATOR) && is_file($real)) {
             @unlink($real);

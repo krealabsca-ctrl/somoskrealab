@@ -2,10 +2,14 @@
 
 use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\ClientController;
 use App\Http\Controllers\Admin\MessageController;
+use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\ProjectController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,6 +17,18 @@ use Illuminate\Support\Facades\Route;
 | Sitio público
 |--------------------------------------------------------------------------
 */
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+Route::get('/blog/feed.xml', [SitemapController::class, 'feed'])->name('blog.feed');
+Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
+
+Route::middleware('locale:es')->group(function () {
+    Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+    Route::get('/blog/categoria/{category}', [BlogController::class, 'index'])->name('blog.category');
+    Route::get('/blog/{slug}', [BlogController::class, 'show'])
+        ->where('slug', '[a-z0-9\-]+')
+        ->name('blog.show');
+});
+
 Route::get('/', HomeController::class)->middleware('locale:es')->name('home');
 Route::get('/{locale}', HomeController::class)
     ->whereIn('locale', ['en', 'pt'])
@@ -55,6 +71,23 @@ Route::prefix(config('krealab.admin_path'))->name('admin.')->group(function () {
         Route::patch('/proyectos/{project}/mover/{direction}', [ProjectController::class, 'move'])
             ->whereIn('direction', ['up', 'down'])
             ->name('projects.move');
+
+        Route::get('/blog', [PostController::class, 'index'])->name('posts.index');
+        Route::get('/blog/nuevo', [PostController::class, 'create'])->name('posts.create');
+        Route::post('/blog', [PostController::class, 'store'])->name('posts.store');
+        Route::get('/blog/{post}/editar', [PostController::class, 'edit'])->name('posts.edit');
+        Route::put('/blog/{post}', [PostController::class, 'update'])->name('posts.update');
+        Route::delete('/blog/{post}', [PostController::class, 'destroy'])->name('posts.destroy');
+        Route::patch('/blog/{post}/publicar', [PostController::class, 'toggle'])->name('posts.toggle');
+
+        Route::get('/clientes', [ClientController::class, 'index'])->name('clients.index');
+        Route::post('/clientes', [ClientController::class, 'store'])->name('clients.store');
+        Route::put('/clientes/{client}', [ClientController::class, 'update'])->name('clients.update');
+        Route::delete('/clientes/{client}', [ClientController::class, 'destroy'])->name('clients.destroy');
+        Route::patch('/clientes/{client}/estado', [ClientController::class, 'toggle'])->name('clients.toggle');
+        Route::patch('/clientes/{client}/mover/{direction}', [ClientController::class, 'move'])
+            ->whereIn('direction', ['up', 'down'])
+            ->name('clients.move');
 
         Route::get('/mensajes', [MessageController::class, 'index'])->name('messages.index');
         Route::get('/mensajes/{message}', [MessageController::class, 'show'])->name('messages.show');

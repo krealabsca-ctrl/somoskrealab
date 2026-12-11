@@ -120,3 +120,63 @@
   ['dragenter', 'dragover'].forEach((ev) => drop?.addEventListener(ev, () => drop.classList.add('drag')));
   ['dragleave', 'drop'].forEach((ev) => drop?.addEventListener(ev, () => drop.classList.remove('drag')));
 })();
+
+/* ---------- Formulario de artículo del blog ---------- */
+(() => {
+  const form = document.getElementById('postForm');
+  if (!form) return;
+  const $ = (s) => form.querySelector(s);
+
+  // Contadores de caracteres
+  form.querySelectorAll('[data-count-for]').forEach((c) => {
+    const el = document.getElementById(c.dataset.countFor);
+    const max = Number(el.getAttribute('maxlength'));
+    const upd = () => { c.textContent = `${el.value.length}/${max}`; c.classList.toggle('near', el.value.length > max * 0.9); };
+    el.addEventListener('input', upd); upd();
+  });
+
+  // Nombre del archivo elegido
+  form.querySelectorAll('[data-file-name]').forEach((inp) => inp.addEventListener('change', () => {
+    const f = inp.files?.[0];
+    document.getElementById(inp.dataset.fileName).textContent = f ? `${f.name} · ${(f.size / 1048576).toFixed(1)} MB` : '';
+  }));
+
+  const title = $('#pTitle'), slug = $('#pSlug'), body = $('#pBody'), kw = $('#pKeyword');
+  const mTitle = $('#pMetaTitle'), mDesc = $('#pMetaDesc'), excerpt = $('#pExcerpt');
+  const slugify = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 160);
+
+  slug.addEventListener('input', () => { slug.dataset.touched = '1'; });
+  const plain = () => body.value.replace(/[#*_>`\[\]()-]/g, ' ').replace(/\s+/g, ' ').trim();
+
+  const update = () => {
+    if (!slug.dataset.touched) slug.value = slugify(title.value);
+    const words = plain() ? plain().split(' ').length : 0;
+    document.getElementById('pWords').textContent = `${words} palabras · ${Math.max(1, Math.ceil(words / 220))} min de lectura`;
+
+    const t = (mTitle.value || title.value || 'Título del artículo') + ' | Krealab';
+    const d = mDesc.value || excerpt.value || plain().slice(0, 155);
+    document.getElementById('serpTitle').textContent = t;
+    document.getElementById('serpDesc').textContent = d || 'La descripción aparecerá aquí.';
+    document.getElementById('serpUrl').textContent = form.dataset.baseUrl + (slug.value || '…');
+
+    const k = kw.value.trim().toLowerCase();
+    const has = (s) => k && s.toLowerCase().includes(k);
+    const checks = [
+      [!!k, 'Definiste una palabra clave'],
+      [has(title.value), 'La palabra clave está en el título'],
+      [has(slug.value.replace(/-/g, ' ')), 'La palabra clave está en la URL'],
+      [has(d), 'La palabra clave está en la descripción'],
+      [has(body.value.slice(0, 600)), 'Aparece al inicio del artículo'],
+      [/^##\s/m.test(body.value), 'Usa subtítulos (##)'],
+      [d.length >= 120 && d.length <= 160, 'Descripción entre 120 y 160 caracteres'],
+      [t.length <= 65, 'Título SEO de 65 caracteres o menos'],
+      [words >= 800, 'Al menos 800 palabras'],
+      [/\]\(\/|\]\(https?:\/\/(www\.)?somoskrealab/.test(body.value), 'Enlaza a otra página de Krealab'],
+    ];
+    document.getElementById('seoChecks').innerHTML = checks
+      .map(([ok, txt]) => `<li class="${ok ? 'ok' : ''}">${txt}</li>`).join('');
+  };
+  [title, slug, body, kw, mTitle, mDesc, excerpt].forEach((el) => el.addEventListener('input', update));
+  update();
+})();

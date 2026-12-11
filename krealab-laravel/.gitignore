@@ -15,3 +15,7 @@ Homestead.yaml
 npm-debug.log
 .DS_Store
 /database/*.sqlite
+/public/uploads/blog/*
+!/public/uploads/blog/.gitkeep
+/public/uploads/clients/*
+!/public/uploads/clients/.gitkeep
