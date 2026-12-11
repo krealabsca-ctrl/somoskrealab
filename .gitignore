@@ -1,2 +1,5 @@
 .DS_Store
 Claude output/
+Claude outputs/
+env.production
+*.env.production
