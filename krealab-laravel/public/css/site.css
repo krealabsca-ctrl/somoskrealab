@@ -58,7 +58,7 @@ section{ position:relative; z-index:2; }
 .loader-pct{ font-size:.8rem; color:var(--muted); letter-spacing:.2em; }
 
 /* ---------- Background FX ---------- */
-.bg-grid{ position:fixed; inset:0; z-index:0;
+.bg-grid{ position:fixed; inset:0; z-index:0; pointer-events:none;
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
   background-size:64px 64px; -webkit-mask-image:radial-gradient(circle at 50% 30%,#000 0%,transparent 75%); mask-image:radial-gradient(circle at 50% 30%,#000 0%,transparent 75%); opacity:.5; }
 .blob{ position:fixed; border-radius:50%; filter:blur(90px); z-index:0; opacity:.5; pointer-events:none; }
@@ -250,7 +250,7 @@ section{ position:relative; z-index:2; }
 .btn-primary.big,.btn-ghost.big{ padding:18px 34px; font-size:1.05rem; }
 
 /* ---------- Footer ---------- */
-.footer{ border-top:1px solid var(--line); padding:60px clamp(20px,5vw,56px) 30px; max-width:var(--maxw); margin:0 auto; }
+.footer{ position:relative; z-index:1; border-top:1px solid var(--line); padding:60px clamp(20px,5vw,56px) 30px; max-width:var(--maxw); margin:0 auto; }
 .footer-top{ display:flex; justify-content:space-between; gap:50px; flex-wrap:wrap; padding-bottom:50px; }
 .footer-brand{ font-size:2.2rem; }
 .footer-cols{ display:flex; gap:60px; flex-wrap:wrap; }
