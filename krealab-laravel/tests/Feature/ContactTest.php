@@ -43,6 +43,30 @@ class ContactTest extends TestCase
         Mail::assertSent(NewContactMessage::class, fn ($m) => $m->hasTo('ventas@somoskrealab.com'));
     }
 
+    public function test_mail_has_html_and_text_versions_and_is_escaped(): void
+    {
+        $msg = ContactMessage::create([
+            'name' => 'Ana <b>Pérez</b>',
+            'email' => 'ana@example.com',
+            'service' => 'Inteligencia Artificial & Visión Computacional',
+            'message' => "Primera línea\n<script>alert(1)</script>",
+            'locale' => 'es',
+        ]);
+
+        // Se envía de verdad por el transporte "array" para revisar el correo final.
+        $sent = Mail::mailer('array')->to('ventas@somoskrealab.com')->send(new NewContactMessage($msg));
+        $mail = $sent->getOriginalMessage();
+
+        $this->assertSame('ana@example.com', $mail->getReplyTo()[0]->getAddress());
+        $this->assertStringContainsString('Inteligencia Artificial & Visión', $mail->getTextBody());
+        $this->assertStringNotContainsString('<script>', $mail->getHtmlBody());
+        $this->assertStringNotContainsString('<b>Pérez', $mail->getHtmlBody());
+        $this->assertStringContainsString("Primera línea<br />", $mail->getHtmlBody());
+        $this->assertStringContainsString(route('admin.messages.show', $msg), $mail->getHtmlBody());
+        $this->assertStringContainsString('cid:', $mail->getHtmlBody());
+        $this->assertCount(1, $mail->getAttachments());
+    }
+
     public function test_honeypot_is_silently_dropped(): void
     {
         Mail::fake();
