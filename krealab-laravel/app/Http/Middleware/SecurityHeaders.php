@@ -18,13 +18,19 @@ class SecurityHeaders
 
         $turnstile = config('krealab.turnstile.site_key') ? ' https://challenges.cloudflare.com' : '';
 
+        // Google Tag Manager y Analytics: solo en la web pública, nunca en el panel.
+        $isAdmin = $request->is(config('krealab.admin_path').'*');
+        $gtm = config('krealab.gtm_id') && ! $isAdmin;
+        $gtmScript = $gtm ? ' https://*.googletagmanager.com' : '';
+        $gtmData = $gtm ? ' https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com' : '';
+
         $csp = implode('; ', [
             "default-src 'self'",
-            "script-src 'self'".$turnstile,
+            "script-src 'self'".$turnstile.$gtmScript,
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
             "font-src 'self' https://fonts.gstatic.com",
-            "img-src 'self' data: blob:",
-            "connect-src 'self'".$turnstile,
+            "img-src 'self' data: blob:".$gtmData,
+            "connect-src 'self'".$turnstile.$gtmData,
             "frame-src 'self'".$turnstile,
             "object-src 'none'",
             "base-uri 'self'",
@@ -48,7 +54,7 @@ class SecurityHeaders
         }
 
         // El panel nunca se indexa ni se guarda en caché.
-        if ($request->is(config('krealab.admin_path').'*')) {
+        if ($isAdmin) {
             $headers['X-Robots-Tag'] = 'noindex, nofollow';
             $headers['Cache-Control'] = 'no-store, private';
         }

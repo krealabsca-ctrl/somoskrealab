@@ -20,6 +20,9 @@ return [
         'secret' => env('TURNSTILE_SECRET_KEY'),
     ],
 
+    // Google Tag Manager. Solo mide en producción, para no ensuciar los datos con pruebas.
+    'gtm_id' => env('GTM_ID', env('APP_ENV') === 'production' ? 'GTM-PBZ37VHT' : null),
+
     // Idiomas del sitio público.
     'locales' => ['es', 'en', 'pt'],
 

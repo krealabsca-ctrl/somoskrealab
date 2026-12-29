@@ -44,4 +44,19 @@ class SiteTest extends TestCase
             ->assertHeader('X-Content-Type-Options', 'nosniff')
             ->assertHeader('Content-Security-Policy');
     }
+
+    public function test_tag_manager_loads_on_public_pages_only(): void
+    {
+        $this->get('/')->assertDontSee('gtm.js', false); // apagado fuera de producción
+
+        config(['krealab.gtm_id' => 'GTM-PRUEBA']);
+
+        foreach (['/', '/en', '/blog'] as $url) {
+            $res = $this->get($url)->assertOk()->assertSee('data-gtm-id="GTM-PRUEBA"', false);
+            $this->assertStringContainsString("script-src 'self' https://*.googletagmanager.com;", $res->headers->get('Content-Security-Policy'));
+        }
+
+        $res = $this->get('/'.config('krealab.admin_path'))->assertOk()->assertDontSee('gtm.js', false);
+        $this->assertStringNotContainsString('google', str_replace(['fonts.googleapis.com'], '', $res->headers->get('Content-Security-Policy')));
+    }
 }
