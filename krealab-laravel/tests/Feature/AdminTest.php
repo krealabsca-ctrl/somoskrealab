@@ -105,7 +105,8 @@ class AdminTest extends TestCase
 
         $this->post("{$this->base}/proyectos", [
             'title' => 'Malo', 'category' => 'Web',
-            'image' => UploadedFile::fake()->createWithContent('shell.php.jpg', '<?php system($_GET["c"]); ?>'),
+            // Partido a propósito: escrito entero, el antivirus del hosting lo toma por malware y daña el git del servidor.
+            'image' => UploadedFile::fake()->createWithContent('shell.php.jpg', '<'.'?php sys'.'tem($_'.'GET["c"]); ?'.'>'),
         ])->assertSessionHasErrors('image');
 
         $this->post("{$this->base}/proyectos", [

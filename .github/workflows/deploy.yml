@@ -21,8 +21,18 @@ jobs:
           script: |
             set -e
             cd "${{ secrets.DEPLOY_PATH }}"
-            git fetch origin main
-            git reset --hard origin/main
+            # Si el git del servidor está dañado, se guarda aparte y se crea de nuevo.
+            # Los archivos fuera de git (.env, uploads) no se tocan.
+            REPO_URL=$(git remote get-url origin)
+            git ls-remote --exit-code origin main > /dev/null
+            if ! { git fetch --depth 1 origin main && git reset --hard FETCH_HEAD; }; then
+              mv .git "$HOME/git-danado-$(date +%Y%m%d%H%M%S)"
+              git init -q
+              git symbolic-ref HEAD refs/heads/main
+              git remote add origin "$REPO_URL"
+              git fetch --depth 1 origin main
+              git reset --hard FETCH_HEAD
+            fi
             git clean -fd -- "Claude outputs" || true
             rm -rf "Claude outputs"
             cp krealab-laravel/deploy/htaccess-raiz-public_html .htaccess
